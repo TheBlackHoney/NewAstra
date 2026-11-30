@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - New Astra</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/pagamento.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO GLOBAL ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <div class="checkout-steps">
+                <span class="step done"><i class="fa-solid fa-check"></i> Carrinho</span>
+                <span class="step-line active"></span>
+                <span class="step active"><i class="fa-solid fa-lock"></i> Pagamento</span>
+                <span class="step-line"></span>
+                <span class="step"><i class="fa-solid fa-box-open"></i> Concluído</span>
+            </div>
+
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="carrinho.html" title="Voltar ao Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container pagamento-page">
+        <div class="topo-pagamento">
+            <a href="carrinho.html" class="btn-voltar-checkout">
+                <i class="fa-solid fa-arrow-left"></i> Voltar e alterar forma de pagamento
+            </a>
+            <span class="selo-ambiente-seguro">
+                <i class="fa-solid fa-shield-halved"></i> Ambiente 100% Seguro
+            </span>
+        </div>
+
+        <div class="layout-pagamento">
+            <!-- COLUNA ESQUERDA: ÁREA DO MÉTODO DE PAGAMENTO -->
+            <section class="card-pagamento-principal">
+
+                <!-- TELA 1: PAGAMENTO VIA PIX -->
+                <div id="area-pix" class="metodo-container" style="display: none;">
+                    <div class="metodo-header">
+                        <div class="icone-metodo pix"><i class="fa-brands fa-pix"></i></div>
+                        <div>
+                            <h1>PAGAMENTO VIA PIX</h1>
+                            <p>Aprovação imediata! Escaneie o QR Code ou use o Pix Copia e Cola.</p>
+                        </div>
+                    </div>
+
+                    <div class="pix-box">
+                        <div class="qr-wrapper">
+                            <img id="img-qrcode-pix" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR Code Pix New Astra">
+                        </div>
+                        <div class="pix-instrucoes">
+                            <div class="timer-pix">
+                                <i class="fa-regular fa-clock"></i> Este código expira em: <strong id="pix-timer">14:59</strong>
+                            </div>
+                            <ol>
+                                <li>Abra o aplicativo do seu banco no celular.</li>
+                                <li>Escolha a opção <strong>Pagar com Pix &gt; QR Code</strong> ou <strong>Pix Copia e Cola</strong>.</li>
+                                <li>Confirme o valor e finalize o pagamento.</li>
+                            </ol>
+
+                            <label for="codigo-pix-copia">CÓDIGO PIX COPIA E COLA:</label>
+                            <div class="copia-cola-box">
+                                <input type="text" id="codigo-pix-copia" readonly value="00020126580014BR.GOV.BCB.PIX0136newastra-pagamentos@newastra.com.br5204000053039865802BR5913NEW ASTRA LTD6007BOITUVA62070503***6304E2CA">
+                                <button type="button" id="btn-copiar-pix" class="btn-copiar">
+                                    <i class="fa-regular fa-copy"></i> Copiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-confirmar-pagamento" id="btn-confirmar-pix">
+                        <i class="fa-solid fa-circle-check"></i> JÁ REALIZEI O PAGAMENTO PIX
+                    </button>
+                </div>
+
+                <!-- TELA 2: PAGAMENTO VIA BOLETO -->
+                <div id="area-boleto" class="metodo-container" style="display: none;">
+                    <div class="metodo-header">
+                        <div class="icone-metodo boleto"><i class="fa-solid fa-barcode"></i></div>
+                        <div>
+                            <h1>BOLETO BANCÁRIO</h1>
+                            <p>O pagamento via boleto pode levar até 2 dias úteis para compensar.</p>
+                        </div>
+                    </div>
+
+                    <div class="boleto-box">
+                        <div class="boleto-info-topo">
+                            <div>
+                                <span>BENEFICIÁRIO</span>
+                                <strong>NEW ASTRA ARTIGOS ESPORTIVOS LTDA</strong>
+                            </div>
+                            <div>
+                                <span>VENCIMENTO</span>
+                                <strong id="boleto-vencimento">--/--/----</strong>
+                            </div>
+                            <div>
+                                <span>VALOR DO DOCUMENTO</span>
+                                <strong id="boleto-valor-doc">R$ 0,00</strong>
+                            </div>
+                        </div>
+
+                        <div class="codigo-barras-visual">
+                            <div id="barras-geradas" class="barras-linhas"></div>
+                            <span id="linha-digitavel-texto" class="linha-digitavel">
+                                23793.38128 60000.000003 00000.000408 1 98450000034990
+                            </span>
+                        </div>
+
+                        <div class="boleto-acoes">
+                            <button type="button" id="btn-copiar-boleto" class="btn-copiar">
+                                <i class="fa-regular fa-copy"></i> Copiar Linha Digitável
+                            </button>
+                            <button type="button" onclick="window.print()" class="btn-imprimir-boleto">
+                                <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-confirmar-pagamento" id="btn-confirmar-boleto">
+                        <i class="fa-solid fa-check"></i> CONCLUIR PEDIDO COM BOLETO
+                    </button>
+                </div>
+
+                <!-- TELA 3: PAGAMENTO VIA CARTÃO -->
+                <div id="area-cartao" class="metodo-container" style="display: none;">
+                    <div class="metodo-header">
+                        <div class="icone-metodo cartao"><i class="fa-regular fa-credit-card"></i></div>
+                        <div>
+                            <h1>CARTÃO DE CRÉDITO / DÉBITO</h1>
+                            <p>Parcele suas compras em até 10x sem juros com aprovação rápida.</p>
+                        </div>
+                    </div>
+
+                    <!-- Prévia visual do Cartão -->
+                    <div class="cartao-preview">
+                        <div class="cartao-chip-logo">
+                            <span class="chip"></span>
+                            <span class="bandeira"><i class="fa-brands fa-cc-visa"></i> <i class="fa-brands fa-cc-mastercard"></i></span>
+                        </div>
+                        <div class="cartao-numero-display" id="preview-cartao-num">•••• •••• •••• ••••</div>
+                        <div class="cartao-rodape-display">
+                            <div>
+                                <small>TITULAR DO CARTÃO</small>
+                                <div id="preview-cartao-nome">NOME COMO NO CARTÃO</div>
+                            </div>
+                            <div>
+                                <small>VALIDADE</small>
+                                <div id="preview-cartao-val">MM/AA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="form-pagamento-cartao" class="form-cartao">
+                        <div class="campo-grupo">
+                            <label for="cartao-numero">NÚMERO DO CARTÃO *</label>
+                            <input type="text" id="cartao-numero" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cartao-titular">NOME IMPRESSO NO CARTÃO *</label>
+                            <input type="text" id="cartao-titular" placeholder="Ex: LUCAS MENDES" required>
+                        </div>
+
+                        <div class="linha-cartao-3">
+                            <div class="campo-grupo">
+                                <label for="cartao-validade">VALIDADE *</label>
+                                <input type="text" id="cartao-validade" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="cartao-cvv">CVV *</label>
+                                <input type="text" id="cartao-cvv" placeholder="123" maxlength="4" required>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="cartao-cpf">CPF DO TITULAR *</label>
+                                <input type="text" id="cartao-cpf" placeholder="000.000.000-00" maxlength="14" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cartao-parcelas">PARCELAMENTO *</label>
+                            <select id="cartao-parcelas" required>
+                                <option value="">Selecione o parcelamento</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-confirmar-pagamento">
+                            <i class="fa-solid fa-lock"></i> FINALIZAR PAGAMENTO NO CARTÃO
+                        </button>
+                    </form>
+                </div>
+
+            </section>
+
+            <!-- COLUNA DIREITA: RESUMO DO PEDIDO -->
+            <aside class="card-resumo-checkout">
+                <h2><i class="fa-solid fa-receipt"></i> RESUMO DO PEDIDO</h2>
+
+                <div id="checkout-lista-itens" class="checkout-itens"></div>
+
+                <div class="checkout-endereco-info" id="checkout-endereco-box">
+                    <strong><i class="fa-solid fa-location-dot"></i> Entrega em:</strong>
+                    <p id="checkout-endereco-texto">Carregando endereço...</p>
+                </div>
+
+                <div class="checkout-totais">
+                    <div class="linha-total">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="linha-total">
+                        <span>Frete</span>
+                        <span id="checkout-frete">R$ 0,00</span>
+                    </div>
+                    <div class="linha-total desconto">
+                        <span>Descontos</span>
+                        <span id="checkout-desconto">- R$ 0,00</span>
+                    </div>
+                    <div class="linha-total final">
+                        <span>TOTAL A PAGAR</span>
+                        <span id="checkout-total">R$ 0,00</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ GLOBAL ================= -->
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

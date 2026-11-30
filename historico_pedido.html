@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Pedidos &amp; Notas Fiscais - New Astra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/historico_pedido.css">
+</head>
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="searchInput" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="historico_pedido.html" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="favoritos.html" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO DA PÁGINA ================= -->
+    <main class="container page-content">
+        <div class="pedidos-page-container">
+            <section class="pedidos-hero">
+                <div>
+                    <h1><i class="fa-solid fa-box-open"></i> MEUS PEDIDOS &amp; NOTAS FISCAIS</h1>
+                    <p>Consulte suas compras anteriores, datas de envio e entrega, e visualize o resumo da Nota Fiscal Eletrônica (NF-e).</p>
+                </div>
+                <a href="home.html" class="btn-voltar-loja-ped">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar para a loja
+                </a>
+            </section>
+
+            <div class="pedidos-box-principal">
+                <div class="pedidos-barra-filtros">
+                    <span>Filtrar pedidos por status:</span>
+                    <div class="pedidos-filtros">
+                        <button type="button" class="filtro-pedido-btn ativo" data-filtro="todos">Todos</button>
+                        <button type="button" class="filtro-pedido-btn" data-filtro="entregue">Entregues</button>
+                        <button type="button" class="filtro-pedido-btn" data-filtro="transito">Em Transporte</button>
+                    </div>
+                </div>
+
+                <div class="lista-pedidos-perfil" id="lista-pedidos-perfil"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Resumo da Nota Fiscal -->
+    <div class="nf-modal-overlay" id="nf-modal-overlay">
+        <div class="nf-modal-box" role="dialog" aria-labelledby="nf-modal-titulo">
+            <div class="nf-modal-topo">
+                <div>
+                    <span class="nf-tag-oficial">DOCUMENTO AUXILIAR DE NOTA FISCAL ELETRÔNICA</span>
+                    <h2 id="nf-modal-titulo">Resumo da Nota Fiscal — NF-e #000.000</h2>
+                </div>
+                <button type="button" class="nf-btn-fechar" id="nf-btn-fechar" title="Fechar">&times;</button>
+            </div>
+            <div class="nf-modal-corpo" id="nf-modal-corpo"></div>
+            <div class="nf-modal-rodape">
+                <button type="button" class="nf-btn-secundario" id="nf-btn-copiar-chave">
+                    <i class="fa-regular fa-copy"></i> Copiar Chave de Acesso
+                </button>
+                <button type="button" class="nf-btn-imprimir" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

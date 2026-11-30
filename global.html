@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Astra - Artigos Esportivos</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- ================= CSS GLOBAL INTERNO ================= -->
+    <style>
+        /* ================= RESET & VARIÁVEIS DE CORES ================= */
+        :root {
+            --azul-principal: #29235C;
+            --azul-escuro: #1f1a47;
+            --azul-rodape-base: #151133;
+            --azul-destaque: #00b0ff;
+            --azul-preco: #0088cc;
+            --fundo-pagina: #f8f9fa;
+            --texto-escuro: #1f2937;
+            --texto-cinza: #a1a5b7;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--fundo-pagina);
+            color: var(--texto-escuro);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ================= HEADER / CABEÇALHO ================= */
+        .main-header {
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            width: 100%;
+        }
+
+        .top-header {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 25px;
+            gap: 20px;
+        }
+
+        .logo img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Barra de Pesquisa */
+        .search-bar {
+            flex: 0 1 520px;
+        }
+
+        .search-bar form {
+            display: flex;
+            background-color: var(--branco);
+            border-radius: 25px;
+            padding: 6px 18px;
+            align-items: center;
+        }
+
+        .search-bar input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 4px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #333;
+            font-size: 16px;
+        }
+
+        /* Área do Usuário (Nome + 3 Ícones abaixo + Avatar à direita) */
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-info-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--branco);
+        }
+
+        .user-icons-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-icons-row a {
+            color: var(--branco);
+            font-size: 17px;
+            transition: color 0.2s, transform 0.2s;
+            position: relative;
+        }
+
+        .user-icons-row a:hover {
+            color: var(--azul-destaque);
+            transform: translateY(-1px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -7px;
+            right: -9px;
+            background-color: var(--azul-destaque);
+            color: var(--branco);
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 1px 5px;
+        }
+
+        .profile-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--branco);
+            background-color: #e5e7eb;
+            flex-shrink: 0;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Barra de Navegação */
+        .main-nav {
+            background-color: var(--azul-escuro);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-wrapper {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--branco);
+            font-size: 20px;
+            padding: 10px 15px 10px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav ul {
+            flex: 1;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 11px 0;
+        }
+
+        .main-nav a {
+            color: #d1d5db;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            transition: color 0.2s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--branco);
+        }
+
+        /* ================= ÁREA CENTRAL (ONDE ENTRA O CONTEÚDO DE CADA PÁGINA) ================= */
+        .page-content {
+            flex: 1;
+            padding: 40px 15px;
+        }
+
+        /* ================= FOOTER / RODAPÉ ================= */
+        .main-footer {
+            background-color: var(--azul-principal);
+            color: var(--texto-cinza);
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        .footer-top {
+            padding: 50px 0 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr repeat(4, 1fr);
+            gap: 30px;
+            align-items: start;
+        }
+
+        .about-col .footer-logo img {
+            height: 60px;
+            width: auto;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .about-col p {
+            line-height: 1.6;
+            color: var(--texto-cinza);
+            font-size: 12px;
+        }
+
+        .footer-col h2 {
+            color: var(--branco);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            color: #d1d5db;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--texto-cinza);
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--branco);
+        }
+
+        .social-links li i {
+            width: 16px;
+            color: var(--azul-destaque);
+        }
+
+        /* Faixa Newsletter */
+        .newsletter-bar {
+            background-color: var(--azul-escuro);
+            padding: 22px 0;
+        }
+
+        .newsletter-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .newsletter-text {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--branco);
+        }
+
+        .newsletter-text i {
+            font-size: 28px;
+            color: var(--azul-destaque);
+        }
+
+        .newsletter-text strong {
+            display: block;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+        }
+
+        .newsletter-text p {
+            font-size: 11px;
+            color: var(--texto-cinza);
+            margin-top: 2px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            flex: 0 1 420px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: none;
+            background-color: var(--branco);
+            color: #333;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--azul-destaque);
+            color: var(--branco);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--azul-preco);
+        }
+
+        /* Base do Rodapé (Copyright e Selos) */
+        .footer-bottom {
+            padding: 16px 0;
+            background-color: var(--azul-rodape-base);
+            font-size: 11px;
+            color: var(--texto-cinza);
+        }
+
+        .bottom-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .security-badges {
+            display: flex;
+            gap: 20px;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--branco);
+            font-weight: 600;
+        }
+
+        .badge i {
+            color: var(--azul-destaque);
+            font-size: 15px;
+        }
+
+        /* ================= RESPONSIVIDADE GLOBAL ================= */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-col {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-header {
+                flex-wrap: wrap;
+            }
+            .search-bar {
+                order: 3;
+                flex: 1 1 100%;
+            }
+            .nav-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .main-nav ul {
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                gap: 12px;
+                padding-bottom: 15px;
+            }
+            .main-nav ul.show {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-col {
+                grid-column: span 1;
+            }
+            .newsletter-wrapper,
+            .bottom-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            .newsletter-text {
+                flex-direction: column;
+            }
+            .newsletter-form {
+                width: 100%;
+                flex-direction: column;
+            }
+            .security-badges {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="#" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="index.html" class="active">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO ESPECÍFICO DA PÁGINA ================= -->
+    <main class="container page-content">
+        <!-- O conteúdo de cada página (Home, Produto, Carrinho, etc.) entrará aqui -->
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Faixa Newsletter -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Base do Rodapé -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT GLOBAL BÁSICO ================= -->
+    <script>
+        // Menu Mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Exibir nome do usuário se estiver logado
+        const usuarioSalvo = localStorage.getItem('usuarioLogado');
+        const elemNomeUsuario = document.querySelector('.user-name');
+        if (usuarioSalvo && elemNomeUsuario) {
+            try {
+                const dados = JSON.parse(usuarioSalvo);
+                if (dados.logado && dados.nome) {
+                    elemNomeUsuario.textContent = dados.nome;
+                }
+            } catch (e) {}
+        }
+    </script>
+
+</body>
+</html>

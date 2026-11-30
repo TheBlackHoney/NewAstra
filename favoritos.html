@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Favoritos - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS EXTERNO -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/favoritos.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="busca-favoritos" name="q" placeholder="Buscar nos meus favoritos...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="historico.html" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="favoritos.html" title="Favoritos" class="icon-header-ativo">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="fav-count">0</span>
+                        </a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= FAIXA TOPO ================= -->
+    <div class="promo-bar-favoritos">
+        <i class="fa-solid fa-heart"></i> LISTA DE DESEJOS NEW ASTRA &bull; SALVE SEUS EQUIPAMENTOS FAVORITOS PARA COMPRAR QUANDO QUISER
+    </div>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="favoritos-page">
+        <div class="container">
+
+            <!-- BREADCRUMB -->
+            <div class="breadcrumb-favoritos">
+                <a href="home.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <a href="perfil.html">Minha Conta</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Meus Favoritos</span>
+            </div>
+
+            <!-- TOPO DA PÁGINA -->
+            <div class="topo-favoritos">
+                <div class="titulo-grupo-fav">
+                    <a href="perfil.html" class="btn-voltar-fav" title="Voltar ao Perfil">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <div>
+                        <h1>MEUS FAVORITOS <span class="badge-qtd-fav" id="badge-qtd-fav">0 itens</span></h1>
+                        <p>Produtos salvos na sua lista pessoal de desejos e alta performance.</p>
+                    </div>
+                </div>
+
+                <div class="acoes-topo-fav" style="display: none;">
+                    <button type="button" class="btn-add-todos-fav" onclick="moverTodosParaCarrinho()">
+                        <i class="fa-solid fa-cart-plus"></i> ADICIONAR TODOS AO CARRINHO
+                    </button>
+                    <button type="button" class="btn-limpar-fav" onclick="limparTodosFavoritos()">
+                        <i class="fa-regular fa-trash-can"></i> Limpar Lista
+                    </button>
+                </div>
+            </div>
+
+            <!-- BARRA DE FILTRO / ORDENAÇÃO -->
+            <div class="favoritos-topbar" style="display: none;">
+                <div class="chips-fav-lista">
+                    <button type="button" class="fav-chip active" onclick="filtrarCategoriaFav('todos', this)">Todos os Salvos</button>
+                    <button type="button" class="fav-chip" onclick="filtrarCategoriaFav('corrida', this)">Corrida</button>
+                    <button type="button" class="fav-chip" onclick="filtrarCategoriaFav('academia', this)">Academia</button>
+                    <button type="button" class="fav-chip" onclick="filtrarCategoriaFav('esportes', this)">Esportes</button>
+                </div>
+
+                <div class="ordenar-fav-box">
+                    <label for="ordenar-fav">Ordenar por:</label>
+                    <select id="ordenar-fav" onchange="ordenarFavoritos(this.value)">
+                        <option value="recentes">Adicionados Recentemente</option>
+                        <option value="menor">Menor Preço</option>
+                        <option value="maior">Maior Preço</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- GRID DE PRODUTOS FAVORITOS (PREENCHIDO PELO LOCALSTORAGE) -->
+            <div class="grid-produtos-favoritos" id="grid-produtos-favoritos" style="display: none;"></div>
+
+            <!-- ESTADO VAZIO (APARECE QUANDO NÃO HÁ PRODUTOS FAVORITADOS) -->
+            <div class="estado-vazio-fav" id="estado-vazio-fav">
+                <div class="icone-vazio-circulo">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <h2>Você ainda não favoritou nada...</h2>
+                <p>Explore nossas coleções de corrida, academia e esportes e clique no coração <i class="fa-solid fa-heart" style="color: #ef4444;"></i> dos produtos para salvá-los aqui!</p>
+                <div class="botoes-vazio-fav">
+                    <a href="lancamentos.html" class="btn-explorar-fav">VER LANÇAMENTOS</a>
+                    <a href="promocoes.html" class="btn-explorar-sec-fav">VER PROMOÇÕES</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERAÇÕES DA PÁGINA FAVORITOS -->
+    <script>
+        function normalizarCatFav(texto) {
+            const t = (texto || '').toLowerCase();
+            if (t.includes('corrida') || t.includes('tênis') || t.includes('tenis') || t.includes('outdoor')) return 'corrida';
+            if (t.includes('academia') || t.includes('fitness') || t.includes('vestuário') || t.includes('legging') || t.includes('luva')) return 'academia';
+            return 'esportes';
+        }
+
+        function carregarProdutosFavoritos() {
+            const grid = document.getElementById('grid-produtos-favoritos');
+            const favs = JSON.parse(localStorage.getItem('newastra_favoritos') || '[]');
+
+            grid.innerHTML = favs.map(item => {
+                const precoNum = Number(item.preco) || 0;
+                const precoFmt = precoNum > 0
+                    ? precoNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                    : 'Confira na página';
+                const parcelaFmt = precoNum > 0
+                    ? `ou 6x de ${(precoNum / 6).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} sem juros`
+                    : 'Parcele sem juros no cartão';
+
+                const catSlug = normalizarCatFav(item.categoria || item.nome);
+                const nomeEscapado = (item.nome || 'Produto New Astra').replace(/'/g, "\\'");
+                const imgSrc = item.imagem || './img/tenis_principal.png';
+                const href = item.href || 'lancamentos.html';
+
+                return `
+                    <article class="card-produto-fav" data-cat="${catSlug}" data-preco="${precoNum}">
+                        <div class="topo-card-fav">
+                            <span class="tag-fav-card">FAVORITO</span>
+                            <button type="button" class="btn-remover-fav" onclick="removerFavorito(this)" title="Remover dos favoritos">
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <a href="${href}" class="thumb-fav">
+                            <img src="${imgSrc}" alt="${item.nome}">
+                        </a>
+
+                        <div>
+                            <span class="subcat-fav">${item.categoria || 'DESTAQUE'}</span>
+                            <h2 class="titulo-fav">
+                                <a href="${href}">${item.nome}</a>
+                            </h2>
+                            <div class="rating-fav">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                                <span>(4.8)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="preco-fav">${precoFmt}</div>
+                            <span class="parcela-fav">${parcelaFmt}</span>
+
+                            <div class="acoes-fav">
+                                <a href="${href}" class="btn-detalhes-fav">VER DETALHES</a>
+                                <button type="button" class="btn-cart-fav" onclick="adicionarFavAoCarrinho('${nomeEscapado}', ${precoNum}, '${imgSrc}')" title="Adicionar ao Carrinho">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            atualizarContadorFav();
+        }
+
+        function atualizarContadorFav() {
+            const total = document.querySelectorAll('.card-produto-fav').length;
+            document.getElementById('badge-qtd-fav').textContent = `${total} ${total === 1 ? 'item' : 'itens'}`;
+            document.getElementById('estado-vazio-fav').style.display = total === 0 ? 'block' : 'none';
+            document.getElementById('grid-produtos-favoritos').style.display = total === 0 ? 'none' : 'grid';
+
+            const topbar = document.querySelector('.favoritos-topbar');
+            const acoesTopo = document.querySelector('.acoes-topo-fav');
+            if (topbar) topbar.style.display = total === 0 ? 'none' : 'flex';
+            if (acoesTopo) acoesTopo.style.display = total === 0 ? 'none' : 'flex';
+        }
+
+        function removerFavorito(btn) {
+            const card = btn.closest('.card-produto-fav');
+            const nome = card.querySelector('.titulo-fav a')?.textContent.trim();
+            if (nome) {
+                const favs = JSON.parse(localStorage.getItem('newastra_favoritos') || '[]').filter(f => f.nome !== nome);
+                localStorage.setItem('newastra_favoritos', JSON.stringify(favs));
+                document.querySelectorAll('.fav-count').forEach(el => {
+                    el.textContent = favs.length;
+                    el.style.display = favs.length > 0 ? 'inline-flex' : 'none';
+                });
+            }
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.remove();
+                atualizarContadorFav();
+            }, 180);
+        }
+
+        function limparTodosFavoritos() {
+            if (!document.querySelectorAll('.card-produto-fav').length) return;
+            localStorage.setItem('newastra_favoritos', '[]');
+            localStorage.setItem('favoritosNewAstra', '[]');
+            document.querySelectorAll('.card-produto-fav').forEach(c => c.remove());
+            document.querySelectorAll('.fav-count').forEach(el => {
+                el.textContent = '0';
+                el.style.display = 'none';
+            });
+            atualizarContadorFav();
+        }
+
+        function filtrarCategoriaFav(cat, btn) {
+            document.querySelectorAll('.fav-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.card-produto-fav').forEach(card => {
+                card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'flex' : 'none';
+            });
+        }
+
+        function ordenarFavoritos(criterio) {
+            const grid = document.getElementById('grid-produtos-favoritos');
+            const cards = Array.from(grid.querySelectorAll('.card-produto-fav'));
+            if (criterio === 'menor') {
+                cards.sort((a, b) => parseFloat(a.dataset.preco) - parseFloat(b.dataset.preco));
+            } else if (criterio === 'maior') {
+                cards.sort((a, b) => parseFloat(b.dataset.preco) - parseFloat(a.dataset.preco));
+            } else {
+                carregarProdutosFavoritos();
+                return;
+            }
+            cards.forEach(c => grid.appendChild(c));
+        }
+
+        function adicionarFavAoCarrinho(nome, preco, imagem) {
+            const carrinho = JSON.parse(localStorage.getItem('carrinhoNewAstra') || '[]');
+            const existente = carrinho.find(item => item.nome === nome);
+            if (existente) {
+                existente.quantidade = (existente.quantidade || 1) + 1;
+            } else {
+                carrinho.push({ id: Date.now(), nome, preco, imagem, tamanho: 'Padrão', quantidade: 1 });
+            }
+            localStorage.setItem('carrinhoNewAstra', JSON.stringify(carrinho));
+            const totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItens);
+            alert(`"${nome}" foi adicionado ao seu carrinho!`);
+        }
+
+        function moverTodosParaCarrinho() {
+            const cards = document.querySelectorAll('.card-produto-fav');
+            if (!cards.length) return;
+            const carrinho = JSON.parse(localStorage.getItem('carrinhoNewAstra') || '[]');
+            cards.forEach(card => {
+                const nome = card.querySelector('.titulo-fav a').textContent.trim();
+                const preco = parseFloat(card.dataset.preco) || 0;
+                const imagem = card.querySelector('.thumb-fav img').getAttribute('src');
+                const existente = carrinho.find(item => item.nome === nome);
+                if (existente) {
+                    existente.quantidade = (existente.quantidade || 1) + 1;
+                } else {
+                    carrinho.push({ id: Date.now() + Math.random(), nome, preco, imagem, tamanho: 'Padrão', quantidade: 1 });
+                }
+            });
+            localStorage.setItem('carrinhoNewAstra', JSON.stringify(carrinho));
+            const totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItens);
+            alert('Todos os favoritos foram adicionados ao carrinho!');
+        }
+
+        document.getElementById('busca-favoritos')?.addEventListener('input', function () {
+            const termo = this.value.trim().toLowerCase();
+            document.querySelectorAll('.card-produto-fav').forEach(card => {
+                card.style.display = (!termo || card.textContent.toLowerCase().includes(termo)) ? 'flex' : 'none';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', carregarProdutosFavoritos);
+    </script>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

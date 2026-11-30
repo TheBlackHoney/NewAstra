@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia &amp; Treino - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS PADRÃO E CSS DE ACADEMIA -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/academia.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO PADRÃO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="busca-academia" name="q" placeholder="Buscar luvas, leggings, garrafas, bolsas de treino...">
+                    <button type="submit" id="btn-busca-academia"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="historico_pedido.html" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#favoritos" id="btn-fav-academia" title="Meus Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html" class="active">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= FAIXA DE BENEFÍCIOS ACADEMIA (ABAIXO DO CABEÇALHO) ================= -->
+    <div class="promo-bar-academia">
+        <span><i class="fa-solid fa-dumbbell"></i> LINHA GYM &amp; FITNESS NEW ASTRA • USE O CUPOM <strong>ASTRA10</strong> PARA 10% OFF NO SEU KIT DE TREINO</span>
+    </div>
+
+    <!-- ================= HERO BANNER ACADEMIA ================= -->
+    <section class="academia-hero">
+        <div class="container hero-academia-grid">
+            <div class="hero-academia-texto">
+                <span class="badge-gym"><i class="fa-solid fa-bolt"></i> PERFORMANCE &amp; FORÇA</span>
+                <h1>SUPERE CADA REPETIÇÃO COM EQUIPAMENTOS DE ELITE.</h1>
+                <p>
+                    Roupas de alta compressão sem transparência, luvas anatômicas antiderrapantes, garrafas térmicas e bolsas compartimentadas para o seu treino diário.
+                </p>
+                <div class="hero-academia-btns">
+                    <a href="#vitrine-academia" class="btn-gym-primario">
+                        VER PRODUTOS DE ACADEMIA <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="#kits-treino" class="btn-gym-secundario">
+                        CONHECER KITS PRONTOS
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-academia-cards">
+                <div class="mini-stat-gym">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>ZERO TRANSPARÊNCIA</strong>
+                        <span>Poliamida de alta gramatura</span>
+                    </div>
+                </div>
+                <div class="mini-stat-gym">
+                    <i class="fa-solid fa-hand-fist"></i>
+                    <div>
+                        <strong>ADERÊNCIA PRO</strong>
+                        <span>Palma acolchoada anti-calos</span>
+                    </div>
+                </div>
+                <div class="mini-stat-gym">
+                    <i class="fa-solid fa-temperature-low"></i>
+                    <div>
+                        <strong>24H GELADA</strong>
+                        <span>Isolamento térmico a vácuo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ATALHOS POR MODALIDADE DE TREINO ================= -->
+    <div class="modalidades-bar">
+        <div class="container modalidades-lista">
+            <button type="button" class="modalidade-chip active" data-mod="todos">
+                <i class="fa-solid fa-layer-group"></i> Todo o Treino
+            </button>
+            <button type="button" class="modalidade-chip" data-mod="musculacao">
+                <i class="fa-solid fa-dumbbell"></i> Musculação &amp; Carga
+            </button>
+            <button type="button" class="modalidade-chip" data-mod="cardio">
+                <i class="fa-solid fa-person-running"></i> Cardio &amp; HIIT
+            </button>
+            <button type="button" class="modalidade-chip" data-mod="roupas">
+                <i class="fa-solid fa-shirt"></i> Moda Fitness
+            </button>
+            <button type="button" class="modalidade-chip" data-mod="acessorios">
+                <i class="fa-solid fa-bottle-water"></i> Hidratação &amp; Bolsas
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= CONTEÚDO PRINCIPAL: SIDEBAR + GRADE ACADEMIA ================= -->
+    <main class="container academia-vitrine-wrapper" id="vitrine-academia">
+        <div class="breadcrumb-academia">
+            <a href="home.html">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Academia &amp; Treino</span>
+        </div>
+
+        <div class="academia-layout">
+            <!-- SIDEBAR DE FILTROS -->
+            <aside class="sidebar-academia">
+                <div class="sidebar-academia-topo">
+                    <h2><i class="fa-solid fa-sliders"></i> FILTRAR TREINO</h2>
+                    <button type="button" id="btn-limpar-academia">Limpar</button>
+                </div>
+
+                <div class="grupo-filtro-gym">
+                    <h3>MODALIDADE</h3>
+                    <label class="opcao-gym"><input type="radio" name="gym-mod" value="todos" checked> Todas as modalidades</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-mod" value="musculacao"> Musculação &amp; Cross</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-mod" value="cardio"> Cardio &amp; Esteira</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-mod" value="roupas"> Roupas de Compressão</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-mod" value="acessorios"> Bolsas, Garrafas &amp; Áudio</label>
+                </div>
+
+                <div class="grupo-filtro-gym">
+                    <h3>GÊNERO</h3>
+                    <label class="opcao-gym"><input type="radio" name="gym-gen" value="todos" checked> Todos</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-gen" value="feminino"> Feminino</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-gen" value="unissex"> Unissex</label>
+                </div>
+
+                <div class="grupo-filtro-gym">
+                    <h3>FAIXA DE PREÇO</h3>
+                    <label class="opcao-gym"><input type="radio" name="gym-preco" value="todos" checked> Todos os preços</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-preco" value="ate100"> Até R$ 100,00</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-preco" value="100a250"> De R$ 100 a R$ 250</label>
+                    <label class="opcao-gym"><input type="radio" name="gym-preco" value="acima250"> Acima de R$ 250</label>
+                </div>
+
+                <div class="grupo-filtro-gym">
+                    <h3>PREFERÊNCIAS</h3>
+                    <label class="opcao-gym">
+                        <input type="checkbox" id="check-fav-academia"> Apenas meus favoritos
+                    </label>
+                </div>
+
+                <div class="card-cupom-gym">
+                    <i class="fa-solid fa-ticket"></i>
+                    <strong>CUPOM ASTRA10</strong>
+                    <p>Digite <b>ASTRA10</b> no carrinho e ganhe 10% de desconto na hora.</p>
+                </div>
+            </aside>
+
+            <!-- VITRINE DE PRODUTOS -->
+            <div class="academia-conteudo">
+                <div class="academia-topbar">
+                    <span id="contador-academia">Exibindo <strong>8</strong> itens para academia</span>
+
+                    <div class="ordenar-academia-box">
+                        <label for="ordenar-academia">Ordenar:</label>
+                        <select id="ordenar-academia">
+                            <option value="destaque">Mais Vendidos na Academia</option>
+                            <option value="menor-preco">Menor Preço</option>
+                            <option value="maior-preco">Maior Preço</option>
+                            <option value="az">Nome (A - Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- GRID RENDERIZADO VIA JS -->
+                <div class="grid-produtos-academia" id="grid-produtos-academia"></div>
+
+                <!-- ESTADO VAZIO -->
+                <div class="vazio-academia" id="vazio-academia" style="display: none;">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <h3>Nenhum item encontrado para esse filtro</h3>
+                    <p>Experimente limpar os filtros selecionados ou buscar por outro acessório.</p>
+                    <button type="button" id="btn-reset-vazio-academia">Ver Todos os Produtos</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= SEÇÃO KITS DE TREINO COMPLETOS ================= -->
+    <section class="kits-treino-section" id="kits-treino">
+        <div class="container">
+            <div class="kits-header">
+                <div>
+                    <span class="badge-kit">COMBOS INTELIGENTES</span>
+                    <h2>MONTE SUA MOCHILA DE TREINO</h2>
+                </div>
+                <p>Adicione os combos essenciais direto no seu carrinho com um clique.</p>
+            </div>
+
+            <div class="grid-kits-treino">
+                <div class="card-kit-gym">
+                    <div class="kit-imagens">
+                        <img src="./img/luva_principal.png" alt="Luva Grip Force">
+                        <span>+</span>
+                        <img src="./img/garrafa_principal.png" alt="Garrafa Thermal">
+                    </div>
+                    <div class="kit-detalhes">
+                        <span class="kit-tag">KIT MUSCULAÇÃO ESSENCIAL</span>
+                        <h3>Luva Grip Force + Garrafa Sport-Flow 750ml</h3>
+                        <p>Proteção para as mãos e hidratação gelada durante toda a série.</p>
+                        <div class="kit-preco-row">
+                            <strong>R$ 159,80</strong>
+                            <button type="button" class="btn-add-kit" data-itens="luva-grip-force,garrafa-sport-flow">
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar Kit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-kit-gym">
+                    <div class="kit-imagens">
+                        <img src="./img/tenis_principal.png" alt="Tênis Velocity">
+                        <span>+</span>
+                        <img src="./img/fone_principal.png" alt="Fone Sportbeat">
+                    </div>
+                    <div class="kit-detalhes">
+                        <span class="kit-tag">KIT CARDIO &amp; ESTEIRA PRO</span>
+                        <h3>Tênis Velocity Max Pro + Fone Sportbeat IPX5</h3>
+                        <p>Amortecimento responsivo e som sem fios resistente ao suor.</p>
+                        <div class="kit-preco-row">
+                            <strong>R$ 619,80</strong>
+                            <button type="button" class="btn-add-kit" data-itens="tenis-velocity,fone-sportbeat">
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar Kit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODAL DO CHATBOT IA ================= -->
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-header">
+            <div class="chat-title">
+                <img src="./img/ia_icon.png" alt="IA Astra" class="chat-header-icon">
+                <span>Atendimento Virtual - New Astra</span>
+            </div>
+            <div class="chat-actions">
+                <button type="button" id="resetChatBtn" title="Reiniciar conversa"><i class="fa-solid fa-rotate-right"></i></button>
+                <button type="button" id="closeChat" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="message-row bot-row">
+                <img src="./img/ia_icon.png" class="chat-avatar" alt="IA">
+                <div class="message bot-message">Olá! Eu sou o New Astra.<br>Como posso te ajudar hoje?</div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Digite sua dúvida...">
+            <button type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= RODAPÉ PADRÃO ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

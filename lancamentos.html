@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançamentos 2026 - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS PADRÃO E CSS DE LANÇAMENTOS -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/lancamentos.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO PADRÃO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="busca-lancamentos" name="q" placeholder="Buscar tênis, raquetes, roupas de treino...">
+                    <button type="submit" id="btn-busca-lancamentos"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#favoritos" id="btn-ver-favoritos" title="Meus Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html" class="active">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= FAIXA DA COLEÇÃO (AGORA ABAIXO DO CABEÇALHO) ================= -->
+    <div class="top-promo-bar">
+        <span><i class="fa-solid fa-bolt"></i> COLEÇÃO ASTRA PRO 2026 DISPONÍVEL • FRETE GRÁTIS ACIMA DE R$ 299,90</span>
+    </div>
+
+    <!-- ================= HERO SHOWCASE (ESTILO VITRINE ESPORTIVA) ================= -->
+    <section class="lancamentos-hero">
+        <div class="container hero-grid">
+            <div class="hero-texto">
+                <div class="hero-badges">
+                    <span class="pill-destaque"><i class="fa-solid fa-fire"></i> DROP EXCLUSIVO 2026</span>
+                    <span class="pill-timer"><i class="fa-regular fa-clock"></i> Lote inicial termina em: <strong id="drop-countdown">23:59:45</strong></span>
+                </div>
+                <h1>PERFORMANCE SEM LIMITES. CHEGOU A LINHA ASTRA PRO.</h1>
+                <p>
+                    Engenharia leve em fibra de carbono, tecidos com controle térmico e amortecimento de retorno explosivo. Conheça os lançamentos que acabaram de entrar em quadra.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="#vitrine-lancamentos" class="btn-hero-primario">
+                        EXPLORAR COLEÇÃO <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="produto.html?id=tenis-velocity" class="btn-hero-secundario">
+                        VER VELOCITY MAX PRO
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-produto-destaque">
+                <div class="circulo-glow"></div>
+                <img src="./img/tenis_principal.png" alt="Tênis Velocity Max Pro Lançamento">
+                <div class="card-flutuante-hero">
+                    <small>DESTAQUE DA SEMANA</small>
+                    <strong>TÊNIS VELOCITY MAX PRO</strong>
+                    <span>R$ 429,90 • 10x sem juros</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CATEGORIAS RÁPIDAS (ATALHOS) ================= -->
+   <!-- 1. Trocar <section> por <div> nos atalhos -->
+<div class="atalhos-colecao">
+    <div class="container atalhos-lista">
+        <button type="button" class="atalho-item active" data-cat="todos">
+            <i class="fa-solid fa-border-all"></i>
+            <span>Todos os Drops</span>
+        </button>
+        <button type="button" class="atalho-item" data-cat="calcados">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <span>Corrida & Tênis</span>
+        </button>
+        <button type="button" class="atalho-item" data-cat="vestuario">
+            <i class="fa-solid fa-shirt"></i>
+            <span>Vestuário Tech</span>
+        </button>
+        <button type="button" class="atalho-item" data-cat="equipamentos">
+            <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+            <span>Quadra & Padel</span>
+        </button>
+        <button type="button" class="atalho-item" data-cat="acessorios">
+            <i class="fa-solid fa-headphones"></i>
+            <span>Acessórios Pro</span>
+        </button>
+    </div>
+</div>
+
+    <!-- ================= CONTEÚDO PRINCIPAL: SIDEBAR FILTROS + VITRINE ================= -->
+    <main class="container vitrine-wrapper" id="vitrine-lancamentos">
+        <div class="breadcrumb-lancamentos">
+            <a href="home.html">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Lançamentos 2026</span>
+        </div>
+
+        <div class="vitrine-layout">
+            <!-- SIDEBAR DE FILTROS -->
+            <aside class="sidebar-filtros">
+                <div class="sidebar-header">
+                    <h2><i class="fa-solid fa-sliders"></i> FILTRAR</h2>
+                    <button type="button" id="btn-limpar-filtros">Limpar</button>
+                </div>
+
+                <div class="filtro-grupo">
+                    <h3>CATEGORIA</h3>
+                    <label class="check-filtro"><input type="radio" name="filtro-cat" value="todos" checked> Todos os produtos</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-cat" value="calcados"> Calçados Esportivos</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-cat" value="vestuario"> Vestuário & Roupas</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-cat" value="equipamentos"> Equipamentos</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-cat" value="acessorios"> Acessórios & Bolsas</label>
+                </div>
+
+                <div class="filtro-grupo">
+                    <h3>FAIXA DE PREÇO</h3>
+                    <label class="check-filtro"><input type="radio" name="filtro-preco" value="todos" checked> Qualquer valor</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-preco" value="ate150"> Até R$ 150,00</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-preco" value="150a300"> De R$ 150 a R$ 300</label>
+                    <label class="check-filtro"><input type="radio" name="filtro-preco" value="acima300"> Acima de R$ 300</label>
+                </div>
+
+                <div class="filtro-grupo">
+                    <h3>DESTAQUES</h3>
+                    <label class="check-filtro">
+                        <input type="checkbox" id="filtro-apenas-favoritos"> Apenas meus favoritos
+                    </label>
+                </div>
+
+                <div class="banner-lateral-pix">
+                    <i class="fa-brands fa-pix"></i>
+                    <strong>5% OFF NO PIX</strong>
+                    <p>Desconto aplicado automaticamente na finalização do pedido.</p>
+                </div>
+            </aside>
+
+            <!-- ÁREA DOS PRODUTOS -->
+            <section class="vitrine-conteudo">
+                <div class="vitrine-topbar">
+                    <span id="contador-resultados">Mostrando <strong>10</strong> lançamentos</span>
+
+                    <div class="ordenar-wrapper">
+                        <label for="select-ordenacao">Ordenar por:</label>
+                        <select id="select-ordenacao">
+                            <option value="relevancia">Destaques do Lançamento</option>
+                            <option value="menor-preco">Menor Preço</option>
+                            <option value="maior-preco">Maior Preço</option>
+                            <option value="az">Ordem Alfabética (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- GRADE DE CARDS RENDERIZADA VIA JS -->
+                <div class="grid-produtos-lancamentos" id="grid-produtos-lancamentos"></div>
+
+                <!-- ESTADO VAZIO -->
+                <div class="estado-vazio-vitrine" id="estado-vazio-vitrine" style="display: none;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>Nenhum lançamento encontrado</h3>
+                    <p>Tente remover alguns filtros ou buscar por outro termo.</p>
+                    <button type="button" id="btn-reset-vazio">Mostrar Todos os Lançamentos</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= SEÇÃO PRÓXIMOS DROPS (EM BREVE) ================= -->
+    <section class="proximos-drops-section">
+        <div class="container">
+            <div class="section-header-drops">
+                <div>
+                    <span class="tag-em-breve">CALENDÁRIO ASTRA</span>
+                    <h2>PRÓXIMOS LANÇAMENTOS</h2>
+                </div>
+                <p>Ative o lembrete para ser avisado assim que chegarem ao estoque.</p>
+            </div>
+
+            <div class="grid-proximos-drops">
+                <div class="card-drop-futuro">
+                    <div class="drop-data">28 NOV</div>
+                    <img src="./img/mochila_principal.png" alt="Mochila Tactical Carbon">
+                    <div class="drop-info">
+                        <h3>MOCHILA TACTICAL CARBON 35L</h3>
+                        <p>Impermeável com compartimento térmico</p>
+                        <button type="button" class="btn-avisar-drop" data-produto="Mochila Tactical Carbon 35L">
+                            <i class="fa-regular fa-bell"></i> Avise-me quando chegar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-drop-futuro">
+                    <div class="drop-data">05 DEZ</div>
+                    <img src="./img/luva_principal.png" alt="Luva Pro Kevlar">
+                    <div class="drop-info">
+                        <h4>LUVA PRO KEVLAR SERIES</h4>
+                        <p>Aderência máxima para cross-training</p>
+                        <button type="button" class="btn-avisar-drop" data-produto="Luva Pro Kevlar Series">
+                            <i class="fa-regular fa-bell"></i> Avise-me quando chegar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-drop-futuro">
+                    <div class="drop-data">12 DEZ</div>
+                    <img src="./img/viseira_principal.png" alt="Viseira Aero Light">
+                    <div class="drop-info">
+                        <h4>VISEIRA AERO LIGHT UV50+</h4>
+                        <p>Ultraleve 38g para maratonas</p>
+                        <button type="button" class="btn-avisar-drop" data-produto="Viseira Aero Light UV50+">
+                            <i class="fa-regular fa-bell"></i> Avise-me quando chegar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODAL DO CHATBOT IA ================= -->
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-header">
+            <div class="chat-title">
+                <img src="./img/ia_icon.png" alt="IA Astra" class="chat-header-icon">
+                <span>Atendimento Virtual - New Astra</span>
+            </div>
+            <div class="chat-actions">
+                <button type="button" id="resetChatBtn" title="Reiniciar conversa"><i class="fa-solid fa-rotate-right"></i></button>
+                <button type="button" id="closeChat" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="message-row bot-row">
+                <img src="./img/ia_icon.png" class="chat-avatar" alt="IA">
+                <div class="message bot-message">Olá! Eu sou o New Astra.<br>Como posso te ajudar hoje?</div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Digite sua dúvida...">
+            <button type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= RODAPÉ PADRÃO ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h4>INSTITUCIONAL</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h4>ATENDIMENTO</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="#">Promoções</a></li>
+                        <li><a href="#">Academia</a></li>
+                        <li><a href="#">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="#">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h4>REDES SOCIAIS</h4>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

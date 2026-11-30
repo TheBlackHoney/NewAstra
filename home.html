@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Astra - Artigos Esportivos</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS EXTERNO DA HOME -->
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html" class="active">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ================= BANNER PRINCIPAL ================= -->
+        <section class="hero-banner">
+            <button type="button" class="banner-arrow prev-slide" aria-label="Banner anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="banner-container">
+                <!-- SLIDE 1: EXATAMENTE COMO ERA NO SEU HTML ORIGINAL -->
+                <div class="banner-slide active">
+                    <a href="promocoes.html">
+                        <img src="./img/banner.png" alt="Dia do Esporte">
+                    </a>
+                </div>
+
+                <!-- SLIDE 2: ARENA 3D CINEMATOGRÁFICA -->
+                <div class="banner-slide">
+                    <div class="banner-astra-custom">
+                        <!-- Cenário de Arena / Quadra 3D -->
+                        <div class="astra-grid-floor" aria-hidden="true"></div>
+                        <div class="astra-spotlight-left" aria-hidden="true"></div>
+                        <div class="astra-spotlight-right" aria-hidden="true"></div>
+                        <div class="astra-slash-shapes" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="astra-mega-bg" aria-hidden="true">ASTRA</span>
+
+                        <!-- Conteúdo Principal Esquerda -->
+                        <div class="banner-astra-left">
+                            <div class="astra-pro-badge">
+                                <i class="fas fa-bolt"></i>
+                                <span>ASTRA PRO DROP • EDIÇÃO LIMITADA</span>
+                            </div>
+
+                            <h1 class="banner-astra-heading">
+                                <span class="heading-outline">ELEVE O</span>
+                                <span class="heading-solid">SEU NÍVEL</span>
+                            </h1>
+
+                            <div class="astra-perks-row">
+                                <span class="perk-pill"><i class="fas fa-fire"></i> ATÉ 30% OFF</span>
+                                <span class="perk-pill"><i class="fas fa-truck-fast"></i> ENVIO EXPRESSO</span>
+                                <span class="perk-pill"><i class="fas fa-shield-halved"></i> 100% ORIGINAL</span>
+                            </div>
+
+                            <a href="promocoes.html" class="banner-astra-cta">
+                                <span>GARANTIR MINHA OFERTA</span>
+                                <span class="cta-icon-circle"><i class="fas fa-arrow-right"></i></span>
+                            </a>
+                        </div>
+
+                        <!-- Cartão VIP 3D Direita -->
+                        <div class="banner-astra-right">
+                            <div class="astra-vip-card">
+                                <div class="vip-shine" aria-hidden="true"></div>
+                                <div class="vip-header">
+                                    <span class="vip-tag">PASSAPORTE VIP</span>
+                                    <i class="fas fa-crown"></i>
+                                </div>
+
+                                <div class="vip-discount">
+                                    <strong>+10%</strong>
+                                    <span>EXTRA NO CARRINHO</span>
+                                </div>
+
+                                <div class="vip-code-box">
+                                    <small>USE O CUPOM</small>
+                                    <strong>ASTRA10</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="banner-arrow next-slide" aria-label="Próximo banner">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="banner-dots" id="bannerDots"></div>
+        </section>
+
+        <!-- ================= CATEGORIAS ================= -->
+        <div class="categories-section">
+            <div class="container">
+                <div class="category-grid">
+                    <a href="#" class="category-item">
+                        <div class="category-img"><img src="./img/foto%20seções.png" alt="Corrida"></div>
+                        <span>CORRIDA</span>
+                    </a>
+                    <a href="#" class="category-item">
+                        <div class="category-img"><img src="./img/foto%20seções-4.png" alt="Casual"></div>
+                        <span>CASUAL</span>
+                    </a>
+                    <a href="#" class="category-item">
+                        <div class="category-img"><img src="./img/foto%20seções-3.png" alt="Futebol"></div>
+                        <span>FUTEBOL</span>
+                    </a>
+                    <a href="#" class="category-item">
+                        <div class="category-img"><img src="./img/foto%20seções-2.png" alt="Treino"></div>
+                        <span>TREINO</span>
+                    </a>
+                    <a href="#" class="category-item">
+                        <div class="category-img"><img src="./img/foto%20seções-1.png" alt="Caminhada"></div>
+                        <span>CAMINHADA</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= OFERTAS DO DIA ================= -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>OFERTAS DO DIA</h2>
+                    <button type="button" class="chatbot-btn" id="chatbotBtn" title="Atendimento Virtual">
+                        <img src="./img/ia_icon.png" alt="Atendimento Virtual IA">
+                    </button>
+                </div>
+
+                <!-- CARROSSEL 1: LINHA DE CIMA (6 ITENS) -->
+                <div class="carousel-wrapper">
+                    <button type="button" class="products-arrow prev-products" id="prevRow1" aria-label="Anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="products-grid" id="productsRow1">
+                        <div class="product-card">
+                            <a href="produto.html?id=raquete-pro-padel-x1">
+                                <div class="product-thumb">
+                                    <img src="./img/raquete-principal.jpeg" alt="Raquete Pro Padel X1">
+                                </div>
+                                <h3 class="product-title">RAQUETE PRO PADEL X1</h3>
+                                <div class="product-price">R$ 349,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=garrafa-sport-flow">
+                                <div class="product-thumb">
+                                    <img src="./img/garrafa_principal.png" alt="Garrafa Sport-Flow Thermal">
+                                </div>
+                                <h3 class="product-title">GARRAFA SPORT-FLOW THERMAL</h3>
+                                <div class="product-price">R$ 89,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=bola-basqueteball-elite">
+                                <div class="product-thumb">
+                                    <img src="./img/bola-principal.jpeg" alt="Bola Basqueteball Elite Grip">
+                                </div>
+                                <h3 class="product-title">BOLA BASQUETEBALL ELITE GRIP</h3>
+                                <div class="product-price">R$ 159,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=tenis-velocity">
+                                <div class="product-thumb">
+                                    <img src="./img/tenis_principal.png" alt="Tênis Velocity Max Pro">
+                                </div>
+                                <h3 class="product-title">TÊNIS VELOCITY MAX PRO</h3>
+                                <div class="product-price">R$ 429,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=conjunto-style">
+                                <div class="product-thumb">
+                                    <img src="./img/conjunto_principal.png" alt="Conjunto Style Court">
+                                </div>
+                                <h3 class="product-title">CONJUNTO STYLE COURT</h3>
+                                <div class="product-price">R$ 119,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=bolsa-active">
+                                <div class="product-thumb">
+                                    <img src="./img/bolsa_principal.jpg" alt="Bolsa Active Runner Duffel">
+                                </div>
+                                <h3 class="product-title">BOLSA ACTIVE RUNNER DUFFEL</h3>
+                                <div class="product-price">R$ 229,90</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <button type="button" class="products-arrow next-products" id="nextRow1" aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- CARROSSEL 2: LINHA DE BAIXO (6 ITENS) -->
+                <div class="carousel-wrapper" style="margin-top: 25px;">
+                    <button type="button" class="products-arrow prev-products" id="prevRow2" aria-label="Anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="products-grid" id="productsRow2">
+                        <div class="product-card">
+                            <a href="produto.html?id=mochila-adidas-urban">
+                                <div class="product-thumb">
+                                    <img src="./img/mochila-principal.jpeg" alt="Mochila Adidas Urban Sport">
+                                </div>
+                                <h3 class="product-title">MOCHILA ADIDAS URBAN SPORT</h3>
+                                <div class="product-price">R$ 299,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=legging-motion-fit">
+                                <div class="product-thumb">
+                                    <img src="./img/calça_principal.png" alt="Legging Motion Fit Feminina">
+                                </div>
+                                <h3 class="product-title">LEGGING MOTION FIT FEMININA</h3>
+                                <div class="product-price">R$ 149,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=luva-grip-force">
+                                <div class="product-thumb">
+                                    <img src="./img/luva_principal.png" alt="Luva Grip Force Training">
+                                </div>
+                                <h3 class="product-title">LUVA GRIP FORCE TRAINING</h3>
+                                <div class="product-price">R$ 69,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=jaqueta-nasa">
+                                <div class="product-thumb">
+                                    <img src="./img/jaqueta_principal.png" alt="Jaqueta NASA Active">
+                                </div>
+                                <h3 class="product-title">JAQUETA NASA ACTIVE UNISSEX</h3>
+                                <div class="product-price">R$ 279,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=fone-sportbeat">
+                                <div class="product-thumb">
+                                    <img src="./img/fone_principal.png" alt="Fone Sportbeat Wireless">
+                                </div>
+                                <h3 class="product-title">FONE SPORTBEAT WIRELESS</h3>
+                                <div class="product-price">R$ 189,90</div>
+                            </a>
+                        </div>
+
+                        <div class="product-card">
+                            <a href="produto.html?id=viseira-speed">
+                                <div class="product-thumb">
+                                    <img src="./img/viseira_principal.png" alt="Viseira Speed Performance">
+                                </div>
+                                <h3 class="product-title">VISEIRA SPEED PERFORMANCE</h3>
+                                <div class="product-price">R$ 79,90</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <button type="button" class="products-arrow next-products" id="nextRow2" aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= MODAL DO CHATBOT IA ================= -->
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-header">
+            <div class="chat-title">
+                <img src="./img/ia_icon.png" alt="IA Astra" class="chat-header-icon">
+                <span>Atendimento Virtual - New Astra</span>
+            </div>
+            <div class="chat-actions">
+                <button type="button" id="resetChatBtn" title="Reiniciar conversa"><i class="fa-solid fa-rotate-right"></i></button>
+                <button type="button" id="closeChat" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="message-row bot-row">
+                <img src="./img/ia_icon.png" class="chat-avatar" alt="IA">
+                <div class="message bot-message">Olá! Eu sou o New Astra.<br>Como posso te ajudar hoje?</div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Digite sua dúvida...">
+            <button type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

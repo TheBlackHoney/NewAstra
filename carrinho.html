@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS GLOBAL E DO CARRINHO -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/carrinho.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO GLOBAL ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="historico_pedido.html" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="favoritos.html" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count" id="header-cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container carrinho-page">
+
+        <!-- TÍTULO COM SETA DE VOLTAR -->
+        <h1 class="titulo-carrinho">
+            <a href="home.html" class="btn-voltar" title="Voltar para a loja">
+                <i class="fa-solid fa-circle-arrow-left"></i>
+            </a>
+            CARRINHO
+        </h1>
+
+        <div class="layout-carrinho-3col">
+
+            <!-- ========== COLUNA 1: LISTA DE PRODUTOS ========== -->
+            <div class="coluna-produtos" id="lista-produtos">
+                <!-- Preenchido dinamicamente pelo JS com controles de + / - e remover -->
+            </div>
+
+            <!-- ========== COLUNA 2: CADASTRO, ENVIO E PAGAMENTO ========== -->
+            <section class="coluna-meio">
+
+                <!-- MEU CADASTRO -->
+                <div class="card-cadastro">
+                    <div class="cadastro-header">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <h2>MEU CADASTRO</h2>
+                    </div>
+                    <p><strong>E-MAIL:</strong> <span id="cad-email">lucas.mendes@newastra.com</span></p>
+                    <p><strong>NOME:</strong> <span id="cad-nome">Lucas Mendes</span></p>
+                    <p><strong>TELEFONE:</strong> <span id="cad-telefone">(15) 99742-8130</span></p>
+                </div>
+
+                <!-- 1. FORMA DE ENVIO -->
+                <div class="bloco-etapa">
+                    <h2>1. FORMA DE ENVIO</h2>
+
+                    <div class="box-endereco">
+                        <div class="endereco-topo">
+                            <label for="endereco">ENDEREÇOS CADASTRADOS</label>
+                            <a href="enderecos.html" class="btn-add-endereco" title="Gerenciar ou adicionar endereços">
+                                <i class="fa-solid fa-circle-plus"></i>
+                            </a>
+                        </div>
+                        <select id="endereco">
+                            <!-- Carregado do localStorage ou endereços padrão -->
+                        </select>
+                        <small id="info-contato-endereco" class="endereco-detalhe"></small>
+                    </div>
+
+                    <label class="card-opcao-frete">
+                        <input type="radio" name="frete" value="Entrega Econômica Astra" data-preco="14.90" checked>
+                        <span class="frete-texto">
+                            <strong>ENTREGA ECONÔMICA ASTRA (5 a 7 dias úteis)</strong>
+                            <span>VALOR: R$ 14,90</span>
+                        </span>
+                    </label>
+
+                    <label class="card-opcao-frete">
+                        <input type="radio" name="frete" value="Astra Express Turbo" data-preco="28.50">
+                        <span class="frete-texto">
+                            <strong>ASTRA EXPRESS TURBO (1 a 2 dias úteis)</strong>
+                            <span>VALOR: R$ 28,50</span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- 2. FORMA DE PAGAMENTO -->
+                <div class="bloco-etapa">
+                    <h2>2. FORMA DE PAGAMENTO</h2>
+
+                    <label class="card-opcao-pagamento">
+                        <input type="radio" name="pagamento" value="Boleto" checked>
+                        <i class="fa-solid fa-barcode"></i>
+                        <span>BOLETO BANCÁRIO</span>
+                    </label>
+
+                    <label class="card-opcao-pagamento">
+                        <input type="radio" name="pagamento" value="Credito">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span>CARTÃO DE CRÉDITO</span>
+                    </label>
+
+                    <label class="card-opcao-pagamento">
+                        <input type="radio" name="pagamento" value="Debito">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>CARTÃO DE DÉBITO</span>
+                    </label>
+
+                    <label class="card-opcao-pagamento">
+                        <input type="radio" name="pagamento" value="Pix">
+                        <i class="fa-brands fa-pix"></i>
+                        <span>PIX (5% OFF)</span>
+                    </label>
+                </div>
+
+            </section>
+
+            <!-- ========== COLUNA 3: 3. FINALIZAR COMPRA ========== -->
+            <aside class="coluna-resumo">
+                <div class="card-resumo">
+                    <h2>3. FINALIZAR COMPRA</h2>
+
+                    <!-- Miniaturas do Resumo -->
+                    <div class="resumo-lista-itens" id="resumo-itens">
+                        <!-- Atualizado automaticamente conforme os itens da Coluna 1 -->
+                    </div>
+
+                    <!-- Valores detalhados -->
+                    <div class="resumo-valores">
+                        <p>SUBTOTAL: <span id="subtotal">R$ 0,00</span></p>
+                        <p>VALOR DO FRETE: <span id="valor-frete">R$ 14,90</span></p>
+                        <div class="linha-cupom">
+                            <label for="input-cupom">CUPOM:</label>
+                            <input type="text" id="input-cupom" placeholder="Ex: ASTRA10">
+                        </div>
+                        <p>DESCONTOS: <span id="desconto">R$ 0,00</span></p>
+                    </div>
+
+                    <!-- Valor Total Destaque -->
+                    <div class="resumo-total">
+                        <span>VALOR TOTAL:</span>
+                        <strong id="total">R$ 0,00</strong>
+                    </div>
+
+                    <button type="button" id="btn-finalizar" class="btn-confirmar">
+                        CONFIRMAR
+                    </button>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ GLOBAL ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto - New Astra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO GLOBAL ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL DO PRODUTO ================= -->
+    <main class="container product-detail-section">
+        
+        <!-- BREADCRUMB / CATEGORIA -->
+        <div id="prodCategoria" class="breadcrumb">
+            HOME
+        </div>
+
+        <div class="product-detail-layout">
+            
+           <!-- GALERIA DE FOTOS -->
+<div class="product-gallery">
+    <div class="main-image-wrapper">
+        <img id="prodImgPrincipal" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Imagem Principal do Produto">
+    </div>
+    <div id="containerThumbs" class="thumbs-container">
+        <!-- Miniaturas renderizadas pelo JS -->
+    </div>
+</div>
+
+            <!-- PAINEL DE INFORMAÇÕES E COMPRA -->
+            <div class="product-info-col">
+                <h1 id="prodTitulo">CARREGANDO...</h1>
+                
+                <div class="product-rating" style="margin-bottom: 15px;">
+                    <span style="color: #f59e0b;">★★★★★</span>
+                    <span id="prodAvaliacaoTexto" style="font-size: 13px; color: #6b7280; font-weight: 600;">5.0 (30mil avaliações)</span>
+                </div>
+
+                <div class="product-price-box">
+                    <span id="prodPreco" class="main-price">R$ 0,00</span>
+                    <span id="prodParcelas" class="installments">ou 10x sem juros</span>
+                </div>
+
+                <p id="prodDescricao" class="product-description">
+                    Carregando detalhes do produto...
+                </p>
+
+                <!-- SELETOR DE QUANTIDADE -->
+                <div class="quantity-selector-box" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                    <label style="font-weight: 700; font-size: 13px; color: #29235C;">QUANTIDADE:</label>
+                    <input type="number" value="1" min="1" style="width: 60px; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; text-align: center;">
+                </div>
+
+                <!-- BOTOES DE AÇÃO -->
+                <div class="purchase-actions" style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; gap: 10px; width: 100%;">
+                        <button class="btn-buy" style="flex: 2;">Comprar Agora</button>
+                        <button class="btn-cart" style="flex: 1;">🛒 Adicionar</button>
+                    </div>
+                    <button class="btn-wishlist" style="background: none; border: 1px dashed #94a3b8; color: #475569; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">
+                        ❤️ ADICIONAR AOS FAVORITOS
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELOS DE GARANTIA E BENEFÍCIOS -->
+        <div class="guarantee-badges" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 30px 0;">
+            <div style="background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; text-align: center; font-weight: 700; font-size: 13px; color: #29235C;">
+                ⚡ ENVIO RÁPIDO<br><small style="font-weight: 400; color: #64748b;">para todo o Brasil</small>
+            </div>
+            <div style="background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; text-align: center; font-weight: 700; font-size: 13px; color: #29235C;">
+                🔒 COMPRA 100% SEGURA<br><small style="font-weight: 400; color: #64748b;">seus dados protegidos</small>
+            </div>
+            <div style="background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; text-align: center; font-weight: 700; font-size: 13px; color: #29235C;">
+                🔄 TROCA GARANTIDA<br><small style="font-weight: 400; color: #64748b;">em até 7 dias</small>
+            </div>
+            <div style="background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; text-align: center; font-weight: 700; font-size: 13px; color: #29235C;">
+                🏷️ 5% OFF NO PIX<br><small style="font-weight: 400; color: #64748b;">desconto automático</small>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DE AVALIAÇÕES E FORMULÁRIO -->
+        <div class="reviews-section" style="margin-top: 0;">
+            <h2>Avaliações dos Clientes</h2>
+
+            <!-- FORMULÁRIO PARA ADICIONAR NOVA AVALIAÇÃO -->
+            <div class="add-review-box">
+                <h3>Deixe sua avaliação</h3>
+                <form id="formAvaliacao" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="nomeUsuario">Seu Nome:</label>
+                        <input type="text" id="nomeUsuario" placeholder="Ex: João Silva" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sua Nota:</label>
+                        <div class="star-rating-input" id="starRatingInput">
+                            <span data-value="1" class="star"><i class="fa-solid fa-star"></i></span>
+                            <span data-value="2" class="star"><i class="fa-solid fa-star"></i></span>
+                            <span data-value="3" class="star"><i class="fa-solid fa-star"></i></span>
+                            <span data-value="4" class="star"><i class="fa-solid fa-star"></i></span>
+                            <span data-value="5" class="star active"><i class="fa-solid fa-star"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textoComentario">Seu Comentário:</label>
+                        <textarea id="textoComentario" rows="3" placeholder="O que você achou deste produto?" required></textarea>
+                    </div>
+
+                    <button type="button" id="btnEnviarAvaliacao" class="btn-submit-review">Enviar Avaliação</button>
+                </form>
+            </div>
+
+            <!-- LISTA ONDE AS AVALIAÇÕES APARECEM -->
+            <div id="containerAvaliacoes" class="reviews-list" style="margin-top: 25px;">
+                <!-- Preenchido dinamicamente pelo JS -->
+            </div>
+        </div>
+
+        <!-- BLOCO POR QUE COMPRAR NA NEW ASTRA -->
+        <div class="why-buy-box" style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); margin-top: 30px;">
+            <h3 style="color: #29235C; font-size: 16px; font-weight: 800; margin-bottom: 15px; border-bottom: 2px solid #29235C; padding-bottom: 5px;">POR QUE COMPRAR NA NEW ASTRA?</h3>
+            <ul style="font-size: 12px; color: #4b5563; display: flex; flex-direction: column; gap: 12px; padding-left: 0; list-style: none;">
+                <li>✔️ <strong>Produtos originais:</strong> Marcas 100% licenciadas.</li>
+                <li>✔️ <strong>Qualidade garantida:</strong> Materiais de alta performance.</li>
+                <li>✔️ <strong>Pagamento seguro:</strong> Ambiente protegido com SSL.</li>
+                <li>✔️ <strong>Atendimento rápido:</strong> Suporte especializado.</li>
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- ================= WIDGET E MODAL CHATBOT GLOBAL ================= -->
+    <button type="button" id="chatbotBtn" class="chatbot-btn" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;" title="Atendimento Virtual">
+        <img src="./img/ia_icon.png" alt="Atendimento Virtual IA">
+    </button>
+
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-header">
+            <div class="chat-title">
+                <img src="./img/ia_icon.png" alt="IA Astra" class="chat-header-icon">
+                <span>Atendimento Virtual - New Astra</span>
+            </div>
+            <div class="chat-actions">
+                <button type="button" id="resetChatBtn" title="Reiniciar conversa"><i class="fa-solid fa-rotate-right"></i></button>
+                <button type="button" id="closeChat" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="message-row bot-row">
+                <img src="./img/ia_icon.png" class="chat-avatar" alt="IA">
+                <div class="message bot-message">Olá! Eu sou o assistente virtual da New Astra.<br>Como posso te ajudar com este produto hoje?</div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Digite sua dúvida...">
+            <button type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= RODAPÉ GLOBAL ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h4>INSTITUCIONAL</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h4>ATENDIMENTO</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li><a href="#">Lançamentos</a></li>
+                        <li><a href="#">Promoções</a></li>
+                        <li><a href="#">Academia</a></li>
+                        <li><a href="#">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="#">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h4>REDES SOCIAIS</h4>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DA APLICAÇÃO -->
+    <script src="./script.js"></script>
+</body>
+</html>

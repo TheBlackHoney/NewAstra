@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Hub Oficial - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS EXTERNO -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/marcas.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="busca-marcas" name="q" placeholder="Buscar por marca, coleção ou produto...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#" id="btn-fav-marcas" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html" class="active">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="pagina-marcas">
+
+        <!-- HERO CINEMÁTICO + MARQUEE -->
+        <section class="hero-marcas">
+            <div class="hero-marcas-mesh"></div>
+            <div class="hero-marcas-container">
+                <div class="hero-badge-top">
+                    <span class="dot-live"></span> NEW ASTRA OFFICIAL BRAND HUB
+                </div>
+                <h1>ONDE AS LENDAS DO ESPORTE SE ENCONTRAM</h1>
+                <p>Navegue pelas lojas oficiais dentro da New Astra. Tecnologia de ponta, design icônico e autenticidade comprovada em cada detalhe.</p>
+
+                <div class="hero-cta-row">
+                    <a href="#seletor-marcas" class="btn-hero-primary">
+                        EXPLORAR BRAND STORES <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <div class="hero-trust-mini">
+                        <i class="fa-solid fa-shield-check"></i> 100% Original &bull; Garantia Oficial
+                    </div>
+                </div>
+            </div>
+
+            <!-- LETREIRO INFINITO ANIMADO -->
+            <div class="marquee-marcas">
+                <div class="marquee-track">
+                    <span>NEW ASTRA PRO</span> &bull;
+                    <span>ADIDAS ORIGINALS</span> &bull;
+                    <span>NASA ACTIVE TECH</span> &bull;
+                    <span>VELOCITY LAB</span> &bull;
+                    <span>COURT &amp; GRIP</span> &bull;
+                    <span>NEW ASTRA PRO</span> &bull;
+                    <span>ADIDAS ORIGINALS</span> &bull;
+                    <span>NASA ACTIVE TECH</span> &bull;
+                    <span>VELOCITY LAB</span> &bull;
+                    <span>COURT &amp; GRIP</span> &bull;
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCK DE BRAND STORES -->
+        <section class="cards-marcas-section" id="seletor-marcas">
+            <div class="cards-marcas-container">
+                <div class="cards-marcas-topo">
+                    <div>
+                        <span class="sub-tag-sec">BRAND EXPERIENCE</span>
+                        <h2>SELECIONE UMA LOJA OFICIAL</h2>
+                    </div>
+                    <span class="dica-clique"><i class="fa-solid fa-wand-magic-sparkles"></i> O palco abaixo se transforma conforme a marca</span>
+                </div>
+
+                <div class="grid-cards-marcas">
+                    <!-- TODAS -->
+                    <button type="button" class="card-marca-box tema-todas active" data-marca="todas">
+                        <span class="marca-emblema"><i class="fa-solid fa-grid-2"></i><i class="fa-solid fa-layer-group"></i></span>
+                        <span class="marca-info-mini">
+                            <span class="marca-nome-btn">TODAS AS MARCAS</span>
+                            <span class="marca-sub-btn">Vitrine completa</span>
+                        </span>
+                        <span class="marca-qtd">12</span>
+                    </button>
+
+                    <!-- NEW ASTRA PRO -->
+                    <button type="button" class="card-marca-box tema-astra" data-marca="new-astra">
+                        <span class="marca-emblema">NA</span>
+                        <span class="marca-info-mini">
+                            <span class="marca-nome-btn">NEW ASTRA PRO</span>
+                            <span class="marca-sub-btn">Linha exclusiva</span>
+                        </span>
+                        <span class="marca-qtd">4</span>
+                    </button>
+
+                    <!-- ADIDAS -->
+                    <button type="button" class="card-marca-box tema-adidas" data-marca="adidas">
+                        <span class="marca-emblema"><i class="fa-solid fa-bolt"></i></span>
+                        <span class="marca-info-mini">
+                            <span class="marca-nome-btn">ADIDAS</span>
+                            <span class="marca-sub-btn">Urbano &amp; treino</span>
+                        </span>
+                        <span class="marca-qtd">2</span>
+                    </button>
+
+                    <!-- NASA ACTIVE -->
+                    <button type="button" class="card-marca-box tema-nasa" data-marca="nasa">
+                        <span class="marca-emblema"><i class="fa-solid fa-rocket"></i></span>
+                        <span class="marca-info-mini">
+                            <span class="marca-nome-btn">NASA ACTIVE</span>
+                            <span class="marca-sub-btn">Edição espacial</span>
+                        </span>
+                        <span class="marca-qtd">2</span>
+                    </button>
+
+                    <!-- VELOCITY LAB -->
+                    <button type="button" class="card-marca-box tema-velocity" data-marca="velocity">
+                        <span class="marca-emblema"><i class="fa-solid fa-gauge-high"></i></span>
+                        <span class="marca-info-mini">
+                            <span class="marca-nome-btn">VELOCITY LAB</span>
+                            <span class="marca-sub-btn">Alta velocidade</span>
+                        </span>
+                        <span class="marca-qtd">2</span>
+                    </button>
+
+                    <!-- COURT & GRIP -->
+                    <button type="button" class="card-marca-box tema-court" data-marca="court-grip">
+                        <span class="marca-emblema"><i class="fa-solid fa-medal"></i></span>
+                        <span class="marca-info-mini">
+                            <span class="marca-nome-btn">COURT &amp; GRIP</span>
+                            <span class="marca-sub-btn">Quadra &amp; tração</span>
+                        </span>
+                        <span class="marca-qtd">2</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PALCO SHOWCASE 3D DA MARCA ATIVA -->
+        <section class="banner-marca-destaque-section">
+            <div class="banner-marca-card tema-todas" id="banner-marca-dinamico">
+                <div class="watermark-marca" id="watermark-marca">ASTRA</div>
+                <div class="banner-marca-luz"></div>
+
+                <div class="banner-marca-info">
+                    <span class="banner-marca-selo" id="banner-marca-selo">
+                        <i class="fa-solid fa-award"></i> CURADORIA OFICIAL NEW ASTRA
+                    </span>
+                    <h2 id="banner-marca-titulo">TODAS AS MARCAS PARCEIRAS</h2>
+                    <p id="banner-marca-desc">Do treino pesado na academia às quadras de padel e corridas de rua: navegue por todas as coleções oficiais disponíveis com envio imediato.</p>
+
+                    <div class="banner-metricas-row" id="banner-metricas">
+                        <div class="metrica-item">
+                            <strong>100%</strong>
+                            <span>Originalidade</span>
+                        </div>
+                        <div class="metrica-div"></div>
+                        <div class="metrica-item">
+                            <strong>10x</strong>
+                            <span>Sem juros</span>
+                        </div>
+                        <div class="metrica-div"></div>
+                        <div class="metrica-item">
+                            <strong>24h</strong>
+                            <span>Envio rápido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="banner-marca-visual">
+                    <div class="anel-orbital"></div>
+                    <div class="anel-orbital-2"></div>
+                    <div class="circulo-glow"></div>
+                    <img id="banner-marca-img" src="./img/tenis_principal.png" alt="Destaque da Marca">
+                </div>
+            </div>
+        </section>
+
+        <!-- VITRINE DE PRODUTOS POR MARCA -->
+        <div class="vitrine-marcas-section" id="vitrine-marcas">
+            <div class="vitrine-marcas-layout">
+
+                <!-- SIDEBAR DE FILTROS -->
+                <aside class="sidebar-filtros-marcas">
+                    <div class="filtro-cabecalho">
+                        <h2><i class="fa-solid fa-sliders"></i> FILTRAR</h2>
+                        <button type="button" id="btn-limpar-marcas" class="btn-limpar-filtro">Limpar</button>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>FABRICANTE</h3>
+                        <label><input type="radio" name="marca-sel" value="todas" checked> Todas as Marcas</label>
+                        <label><input type="radio" name="marca-sel" value="new-astra"> New Astra Pro</label>
+                        <label><input type="radio" name="marca-sel" value="adidas"> Adidas</label>
+                        <label><input type="radio" name="marca-sel" value="nasa"> NASA Active</label>
+                        <label><input type="radio" name="marca-sel" value="velocity"> Velocity Lab</label>
+                        <label><input type="radio" name="marca-sel" value="court-grip"> Court &amp; Grip</label>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>DEPARTAMENTO</h3>
+                        <label><input type="radio" name="marca-cat" value="todos" checked> Todos</label>
+                        <label><input type="radio" name="marca-cat" value="vestuario"> Vestuário &amp; Calçados</label>
+                        <label><input type="radio" name="marca-cat" value="equipamentos"> Equipamentos</label>
+                        <label><input type="radio" name="marca-cat" value="acessorios"> Acessórios &amp; Bolsas</label>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>FAIXA DE PREÇO</h3>
+                        <label><input type="radio" name="marca-preco" value="todos" checked> Qualquer valor</label>
+                        <label><input type="radio" name="marca-preco" value="ate150"> Até R$ 150,00</label>
+                        <label><input type="radio" name="marca-preco" value="150a300"> R$ 150,00 a R$ 300,00</label>
+                        <label><input type="radio" name="marca-preco" value="acima300"> Acima de R$ 300,00</label>
+                    </div>
+
+                    <div class="filtro-grupo filtro-fav-box">
+                        <label class="checkbox-fav">
+                            <input type="checkbox" id="check-fav-marcas">
+                            <span><i class="fa-solid fa-heart"></i> Meus favoritos</span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- GRID DE PRODUTOS -->
+                <div class="vitrine-marcas-conteudo">
+                    <div class="vitrine-marcas-topo">
+                        <div>
+                            <span class="marca-ativa-titulo" id="titulo-marca-ativa">EXIBINDO: TODAS AS MARCAS</span>
+                            <span id="contador-marcas">12 produtos encontrados</span>
+                        </div>
+
+                        <div class="ordenar-box">
+                            <label for="ordenar-marcas">Ordenar:</label>
+                            <select id="ordenar-marcas">
+                                <option value="destaque">Mais Relevantes</option>
+                                <option value="menor-preco">Menor Preço</option>
+                                <option value="maior-preco">Maior Preço</option>
+                                <option value="az">Ordem Alfabética (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-produtos-marcas" id="grid-produtos-marcas">
+                        <!-- Renderizado dinamicamente pelo script.js -->
+                    </div>
+
+                    <div id="vazio-marcas" class="estado-vazio-marcas" style="display: none;">
+                        <i class="fa-solid fa-award"></i>
+                        <h3>Nenhum produto encontrado</h3>
+                        <p>Tente selecionar outra marca ou limpar os filtros ativos.</p>
+                        <button type="button" id="btn-reset-vazio-marcas" class="btn-reset-marcas">RESTAURAR VITRINE</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SELO DE GARANTIA DE ORIGINALIDADE -->
+        <div class="garantia-marcas-section">
+            <div class="garantia-marcas-grid">
+                <div class="garantia-card">
+                    <div class="garantia-icone"><i class="fa-solid fa-certificate"></i></div>
+                    <div>
+                        <h2>100% PRODUTOS ORIGINAIS</h2>
+                        <p>Todos os itens acompanham nota fiscal e garantia oficial do fabricante.</p>
+                    </div>
+                </div>
+                <div class="garantia-card">
+                    <div class="garantia-icone"><i class="fa-solid fa-rotate"></i></div>
+                    <div>
+                        <h2>PRIMEIRA TROCA GRÁTIS</h2>
+                        <p>Não serviu? Você tem até 7 dias corridos para trocar sem burocracia.</p>
+                    </div>
+                </div>
+                <div class="garantia-card">
+                    <div class="garantia-icone"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div>
+                        <h2>ENVIO IMEDIATO</h2>
+                        <p>Estoque próprio a pronta entrega com postagem em até 24h úteis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+
+    <!-- SCRIPT EXCLUSIVO DA VITRINE DE MARCAS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gridMarcasEl = document.getElementById('grid-produtos-marcas');
+            if (!gridMarcasEl) return;
+
+            const catalogoMarcas = [
+                {
+                    slug: 'tenis-velocity',
+                    titulo: 'TÊNIS VELOCITY MAX PRO',
+                    marca: 'velocity',
+                    marcaNome: 'VELOCITY LAB',
+                    categoria: 'vestuario',
+                    subcategoria: 'CALÇADOS • CORRIDA',
+                    preco: 429.90,
+                    parcelas: 'ou 10x de R$ 42,99 sem juros',
+                    avaliacoes: 63,
+                    imagem: './img/tenis_principal.png'
+                },
+                {
+                    slug: 'viseira-speed',
+                    titulo: 'VISEIRA SPEED PERFORMANCE',
+                    marca: 'velocity',
+                    marcaNome: 'VELOCITY LAB',
+                    categoria: 'acessorios',
+                    subcategoria: 'CORRIDA & OUTDOOR',
+                    preco: 79.90,
+                    parcelas: 'ou 10x de R$ 7,99 sem juros',
+                    avaliacoes: 35,
+                    imagem: './img/viseira_principal.png'
+                },
+                {
+                    slug: 'mochila-adidas-urban',
+                    titulo: 'MOCHILA ADIDAS URBAN SPORT',
+                    marca: 'adidas',
+                    marcaNome: 'ADIDAS',
+                    categoria: 'acessorios',
+                    subcategoria: 'MOCHILAS • NOTEBOOK',
+                    preco: 299.90,
+                    parcelas: 'ou 10x de R$ 29,99 sem juros',
+                    avaliacoes: 29,
+                    imagem: './img/mochila-principal.jpeg'
+                },
+                {
+                    slug: 'bolsa-active',
+                    titulo: 'BOLSA ACTIVE RUNNER DUFFEL',
+                    marca: 'adidas',
+                    marcaNome: 'ADIDAS',
+                    categoria: 'acessorios',
+                    subcategoria: 'BOLSAS • IMPERMEÁVEL 70L',
+                    preco: 229.90,
+                    parcelas: 'ou 10x de R$ 22,99 sem juros',
+                    avaliacoes: 37,
+                    imagem: './img/bolsa_principal.jpg'
+                },
+                {
+                    slug: 'jaqueta-nasa',
+                    titulo: 'JAQUETA NASA ACTIVE UNISSEX',
+                    marca: 'nasa',
+                    marcaNome: 'NASA ACTIVE',
+                    categoria: 'vestuario',
+                    subcategoria: 'VESTUÁRIO • CORTA-VENTO',
+                    preco: 279.90,
+                    parcelas: 'ou 10x de R$ 27,99 sem juros',
+                    avaliacoes: 64,
+                    imagem: './img/jaqueta_principal.png'
+                },
+                {
+                    slug: 'fone-sportbeat',
+                    titulo: 'FONE SPORTBEAT WIRELESS',
+                    marca: 'nasa',
+                    marcaNome: 'NASA ACTIVE',
+                    categoria: 'acessorios',
+                    subcategoria: 'ELETRÔNICOS • ÁUDIO IPX5',
+                    preco: 189.90,
+                    parcelas: 'ou 10x de R$ 18,99 sem juros',
+                    avaliacoes: 41,
+                    imagem: './img/fone_principal.png'
+                },
+                {
+                    slug: 'raquete-pro-padel-x1',
+                    titulo: 'RAQUETE PRO PADEL X1',
+                    marca: 'court-grip',
+                    marcaNome: 'COURT & GRIP',
+                    categoria: 'equipamentos',
+                    subcategoria: 'PADEL • FIBRA DE CARBONO',
+                    preco: 349.90,
+                    parcelas: 'ou 10x de R$ 34,99 sem juros',
+                    avaliacoes: 31,
+                    imagem: './img/raquete-principal.jpeg'
+                },
+                {
+                    slug: 'bola-basqueteball-elite',
+                    titulo: 'BOLA BASQUETEBALL ELITE GRIP',
+                    marca: 'court-grip',
+                    marcaNome: 'COURT & GRIP',
+                    categoria: 'equipamentos',
+                    subcategoria: 'BASQUETE • MICROFIBRA',
+                    preco: 159.90,
+                    parcelas: 'ou 10x de R$ 15,99 sem juros',
+                    avaliacoes: 29,
+                    imagem: './img/bola-principal.jpeg'
+                },
+                {
+                    slug: 'conjunto-style',
+                    titulo: 'CONJUNTO STYLE COURT FEMININO',
+                    marca: 'new-astra',
+                    marcaNome: 'NEW ASTRA PRO',
+                    categoria: 'vestuario',
+                    subcategoria: 'MODA FITNESS • UV50+',
+                    preco: 119.90,
+                    parcelas: 'ou 10x de R$ 11,99 sem juros',
+                    avaliacoes: 52,
+                    imagem: './img/conjunto_principal.png'
+                },
+                {
+                    slug: 'legging-motion-fit',
+                    titulo: 'LEGGING MOTION FIT FEMININA',
+                    marca: 'new-astra',
+                    marcaNome: 'NEW ASTRA PRO',
+                    categoria: 'vestuario',
+                    subcategoria: 'MODA FITNESS • ALTA COMPRESSÃO',
+                    preco: 149.90,
+                    parcelas: 'ou 10x de R$ 14,99 sem juros',
+                    avaliacoes: 58,
+                    imagem: './img/calça_principal.png'
+                },
+                {
+                    slug: 'luva-grip-force',
+                    titulo: 'LUVA GRIP FORCE TRAINING',
+                    marca: 'new-astra',
+                    marcaNome: 'NEW ASTRA PRO',
+                    categoria: 'equipamentos',
+                    subcategoria: 'ACADEMIA • PROTEÇÃO',
+                    preco: 69.90,
+                    parcelas: 'ou 10x de R$ 6,99 sem juros',
+                    avaliacoes: 74,
+                    imagem: './img/luva_principal.png'
+                },
+                {
+                    slug: 'garrafa-sport-flow',
+                    titulo: 'GARRAFA SPORT-FLOW THERMAL',
+                    marca: 'new-astra',
+                    marcaNome: 'NEW ASTRA PRO',
+                    categoria: 'acessorios',
+                    subcategoria: 'HIDRATAÇÃO • AÇO INOX',
+                    preco: 89.90,
+                    parcelas: 'ou 10x de R$ 8,99 sem juros',
+                    avaliacoes: 45,
+                    imagem: './img/garrafa_principal.png'
+                }
+            ];
+
+            const infoBannersMarcas = {
+                'todas': {
+                    tema: 'tema-todas',
+                    watermark: 'ASTRA',
+                    selo: '<i class="fa-solid fa-award"></i> CURADORIA OFICIAL NEW ASTRA',
+                    titulo: 'TODAS AS MARCAS PARCEIRAS',
+                    desc: 'Do treino pesado na academia às quadras de padel e corridas de rua: navegue por todas as coleções oficiais disponíveis com envio imediato.',
+                    img: './img/tenis_principal.png'
+                },
+                'new-astra': {
+                    tema: 'tema-astra',
+                    watermark: 'PRO',
+                    selo: '<i class="fa-solid fa-star"></i> LINHA EXCLUSIVA DA CASA',
+                    titulo: 'NEW ASTRA PRO PERFORMANCE',
+                    desc: 'Desenvolvida por especialistas em esporte com tecidos de compressão UV50+, zero transparência, isolamento térmico e máxima ergonomia.',
+                    img: './img/conjunto_principal.png'
+                },
+                'adidas': {
+                    tema: 'tema-adidas',
+                    watermark: 'ADIDAS',
+                    selo: '<i class="fa-solid fa-bolt"></i> REVENDEDOR AUTORIZADO',
+                    titulo: 'ADIDAS URBAN & TRAINING',
+                    desc: 'Mochilas reforçadas e bolsas duffel impermeáveis projetadas para acompanhar sua rotina entre o trabalho, a academia e as viagens.',
+                    img: './img/mochila-principal.jpeg'
+                },
+                'nasa': {
+                    tema: 'tema-nasa',
+                    watermark: 'NASA',
+                    selo: '<i class="fa-solid fa-rocket"></i> EDIÇÃO LIMITADA',
+                    titulo: 'COLEÇÃO NASA ACTIVE TECH',
+                    desc: 'Visual streetwear inspirado na exploração espacial combinado com corta-ventos repelentes à água e fones wireless com proteção IPX5.',
+                    img: './img/jaqueta_principal.png'
+                },
+                'velocity': {
+                    tema: 'tema-velocity',
+                    watermark: 'SPEED',
+                    selo: '<i class="fa-solid fa-gauge-high"></i> ENGENHARIA DE CORRIDA',
+                    titulo: 'VELOCITY LAB RUNNING',
+                    desc: 'Amortecimento responsivo de alto retorno de energia e acessórios ultraleves para você bater seus recordes pessoais no asfalto.',
+                    img: './img/tenis_principal.png'
+                },
+                'court-grip': {
+                    tema: 'tema-court',
+                    watermark: 'COURT',
+                    selo: '<i class="fa-solid fa-medal"></i> ALTA TRAÇÃO EM QUADRA',
+                    titulo: 'COURT & GRIP PRO SERIES',
+                    desc: 'Equipamentos oficiais em fibra de carbono e microfibra de aderência superior para dominar o padel e o basquete.',
+                    img: './img/raquete-principal.jpeg'
+                }
+            };
+
+            const nomesMarcas = {
+                'todas': 'TODAS AS MARCAS',
+                'new-astra': 'NEW ASTRA PRO',
+                'adidas': 'ADIDAS',
+                'nasa': 'NASA ACTIVE',
+                'velocity': 'VELOCITY LAB',
+                'court-grip': 'COURT & GRIP'
+            };
+
+            const formatarPreco = (valor) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const bannerDinamicoEl = document.getElementById('banner-marca-dinamico');
+            const watermarkEl = document.getElementById('watermark-marca');
+            const bannerSeloEl = document.getElementById('banner-marca-selo');
+            const bannerTituloEl = document.getElementById('banner-marca-titulo');
+            const bannerDescEl = document.getElementById('banner-marca-desc');
+            const bannerImgEl = document.getElementById('banner-marca-img');
+
+            const tituloMarcaAtivaEl = document.getElementById('titulo-marca-ativa');
+            const contadorMarcasEl = document.getElementById('contador-marcas');
+            const vazioMarcasEl = document.getElementById('vazio-marcas');
+            const inputBuscaMarcas = document.getElementById('busca-marcas');
+            const selectOrdenarMarcas = document.getElementById('ordenar-marcas');
+            const checkFavMarcas = document.getElementById('check-fav-marcas');
+            const cardsMarcas = document.querySelectorAll('.card-marca-box');
+
+            function obterFavs() {
+                try { return JSON.parse(localStorage.getItem('favoritosNewAstra')) || []; }
+                catch (e) { return []; }
+            }
+
+            function salvarFavs(lista) {
+                localStorage.setItem('favoritosNewAstra', JSON.stringify(lista));
+            }
+
+            function adicionarCarrinhoLocal(prod) {
+                let carrinho = [];
+                try { carrinho = JSON.parse(localStorage.getItem('carrinhoNewAstra')) || []; }
+                catch (e) { carrinho = []; }
+
+                const existente = carrinho.find(i => i.slug === prod.slug);
+                if (existente) {
+                    existente.quantidade += 1;
+                } else {
+                    carrinho.push({
+                        id: Date.now(),
+                        slug: prod.slug,
+                        nome: prod.titulo,
+                        tamanho: 'ÚNICO',
+                        preco: prod.preco,
+                        imagem: prod.imagem,
+                        quantidade: 1
+                    });
+                }
+                localStorage.setItem('carrinhoNewAstra', JSON.stringify(carrinho));
+                const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItens);
+                alert(`${prod.titulo} adicionado ao carrinho!`);
+            }
+
+            function atualizarBannerMarca(marca) {
+                const dados = infoBannersMarcas[marca] || infoBannersMarcas['todas'];
+                if (bannerDinamicoEl) bannerDinamicoEl.className = `banner-marca-card ${dados.tema}`;
+                if (watermarkEl) watermarkEl.textContent = dados.watermark;
+                if (bannerSeloEl) bannerSeloEl.innerHTML = dados.selo;
+                if (bannerTituloEl) bannerTituloEl.textContent = dados.titulo;
+                if (bannerDescEl) bannerDescEl.textContent = dados.desc;
+                if (bannerImgEl) {
+                    bannerImgEl.src = dados.img;
+                    bannerImgEl.alt = dados.titulo;
+                }
+            }
+
+            function renderizarVitrineMarcas() {
+                const marca = document.querySelector('input[name="marca-sel"]:checked')?.value || 'todas';
+                const cat = document.querySelector('input[name="marca-cat"]:checked')?.value || 'todos';
+                const faixa = document.querySelector('input[name="marca-preco"]:checked')?.value || 'todos';
+                const termo = (inputBuscaMarcas?.value || '').trim().toLowerCase();
+                const ordem = selectOrdenarMarcas?.value || 'destaque';
+                const soFav = checkFavMarcas?.checked || false;
+                const favs = obterFavs();
+
+                atualizarBannerMarca(marca);
+
+                if (tituloMarcaAtivaEl) {
+                    tituloMarcaAtivaEl.textContent = `EXIBINDO: ${nomesMarcas[marca] || 'TODAS AS MARCAS'}`;
+                }
+
+                let filtrados = catalogoMarcas.filter(p => {
+                    if (marca !== 'todas' && p.marca !== marca) return false;
+                    if (cat !== 'todos' && p.categoria !== cat) return false;
+                    if (faixa === 'ate150' && p.preco > 150) return false;
+                    if (faixa === '150a300' && (p.preco < 150 || p.preco > 300)) return false;
+                    if (faixa === 'acima300' && p.preco <= 300) return false;
+                    if (termo && !p.titulo.toLowerCase().includes(termo) && !p.marcaNome.toLowerCase().includes(termo) && !p.subcategoria.toLowerCase().includes(termo)) return false;
+                    if (soFav && !favs.includes(p.slug)) return false;
+                    return true;
+                });
+
+                if (ordem === 'menor-preco') filtrados.sort((a, b) => a.preco - b.preco);
+                else if (ordem === 'maior-preco') filtrados.sort((a, b) => b.preco - a.preco);
+                else if (ordem === 'az') filtrados.sort((a, b) => a.titulo.localeCompare(b.titulo));
+
+                if (contadorMarcasEl) {
+                    contadorMarcasEl.textContent = `${filtrados.length} ${filtrados.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+                }
+
+                if (filtrados.length === 0) {
+                    gridMarcasEl.innerHTML = '';
+                    if (vazioMarcasEl) vazioMarcasEl.style.display = 'block';
+                    return;
+                }
+
+                if (vazioMarcasEl) vazioMarcasEl.style.display = 'none';
+
+                gridMarcasEl.innerHTML = filtrados.map(prod => {
+                    const isFav = favs.includes(prod.slug);
+                    return `
+                        <article class="card-produto-marca">
+                            <div class="topo-card-marca">
+                                <span class="badge-marca-card">${prod.marcaNome}</span>
+                                <button type="button" class="btn-fav-marca ${isFav ? 'favoritado' : ''}" data-slug="${prod.slug}" title="Favoritar">
+                                    <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                                </button>
+                            </div>
+
+                            <a href="produto.html?id=${prod.slug}" class="thumb-marca">
+                                <img src="${prod.imagem}" alt="${prod.titulo}">
+                            </a>
+
+                            <div>
+                                <span class="subcat-marca">${prod.subcategoria}</span>
+                                <h3 class="titulo-marca">
+                                    <a href="produto.html?id=${prod.slug}">${prod.titulo}</a>
+                                </h3>
+                                <div class="rating-marca">★★★★★ <span>(${prod.avaliacoes})</span></div>
+                                <div class="preco-marca">${formatarPreco(prod.preco)}</div>
+                                <span class="parcela-marca">${prod.parcelas}</span>
+
+                                <div class="acoes-marca">
+                                    <a href="produto.html?id=${prod.slug}" class="btn-detalhes-marca">VER DETALHES</a>
+                                    <button type="button" class="btn-cart-marca" data-slug="${prod.slug}" title="Adicionar ao Carrinho">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                gridMarcasEl.querySelectorAll('.btn-fav-marca').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const slug = btn.dataset.slug;
+                        let lista = obterFavs();
+                        lista = lista.includes(slug) ? lista.filter(f => f !== slug) : [...lista, slug];
+                        salvarFavs(lista);
+                        renderizarVitrineMarcas();
+                    });
+                });
+
+                gridMarcasEl.querySelectorAll('.btn-cart-marca').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const prod = catalogoMarcas.find(p => p.slug === btn.dataset.slug);
+                        if (prod) adicionarCarrinhoLocal(prod);
+                    });
+                });
+            }
+
+            function selecionarMarca(marca) {
+                cardsMarcas.forEach(c => c.classList.toggle('active', c.dataset.marca === marca));
+                const radio = document.querySelector(`input[name="marca-sel"][value="${marca}"]`);
+                if (radio) radio.checked = true;
+                renderizarVitrineMarcas();
+            }
+
+            cardsMarcas.forEach(card => {
+                card.addEventListener('click', () => {
+                    selecionarMarca(card.dataset.marca);
+                    document.getElementById('banner-marca-dinamico')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                });
+            });
+
+            document.querySelectorAll('input[name="marca-sel"]').forEach(r => r.addEventListener('change', () => selecionarMarca(r.value)));
+            document.querySelectorAll('input[name="marca-cat"]').forEach(r => r.addEventListener('change', renderizarVitrineMarcas));
+            document.querySelectorAll('input[name="marca-preco"]').forEach(r => r.addEventListener('change', renderizarVitrineMarcas));
+            selectOrdenarMarcas?.addEventListener('change', renderizarVitrineMarcas);
+            inputBuscaMarcas?.addEventListener('input', renderizarVitrineMarcas);
+            checkFavMarcas?.addEventListener('change', renderizarVitrineMarcas);
+
+            function resetarFiltrosMarcas() {
+                const rMarca = document.querySelector('input[name="marca-sel"][value="todas"]');
+                const rCat = document.querySelector('input[name="marca-cat"][value="todos"]');
+                const rPreco = document.querySelector('input[name="marca-preco"][value="todos"]');
+                if (rMarca) rMarca.checked = true;
+                if (rCat) rCat.checked = true;
+                if (rPreco) rPreco.checked = true;
+                if (inputBuscaMarcas) inputBuscaMarcas.value = '';
+                if (checkFavMarcas) checkFavMarcas.checked = false;
+                cardsMarcas.forEach(c => c.classList.toggle('active', c.dataset.marca === 'todas'));
+                renderizarVitrineMarcas();
+            }
+
+            document.getElementById('btn-limpar-marcas')?.addEventListener('click', resetarFiltrosMarcas);
+            document.getElementById('btn-reset-vazio-marcas')?.addEventListener('click', resetarFiltrosMarcas);
+
+            document.getElementById('btn-fav-marcas')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (checkFavMarcas) {
+                    checkFavMarcas.checked = !checkFavMarcas.checked;
+                    renderizarVitrineMarcas();
+                    document.getElementById('vitrine-marcas')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            renderizarVitrineMarcas();
+        });
+    </script>
+</body>
+
+</html>

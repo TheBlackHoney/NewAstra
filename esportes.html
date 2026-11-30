@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esportes em Geral - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS PADRÃO E CSS DE ESPORTES -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/esporte.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO PADRÃO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="busca-esportes" name="q" placeholder="Buscar raquetes, bolas, tênis de corrida, viseiras...">
+                    <button type="submit" id="btn-busca-esportes"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#favoritos" id="btn-fav-esportes" title="Meus Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html" class="active">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= FAIXA DE DESTAQUE ESPORTES (ABAIXO DO CABEÇALHO) ================= -->
+    <div class="promo-bar-esportes">
+        <span><i class="fa-solid fa-trophy"></i> MULTIESPORTES NEW ASTRA • PARCELE SEUS EQUIPAMENTOS EM ATÉ 10X SEM JUROS NO CARTÃO</span>
+    </div>
+
+    <!-- ================= HERO BANNER ESPORTES ================= -->
+    <section class="esportes-hero">
+        <div class="container hero-esportes-grid">
+            <div class="hero-esportes-texto">
+                <span class="badge-sports"><i class="fa-solid fa-medal"></i> QUADRA • PISTA • CAMPO</span>
+                <h1>DO ASPHALT RUN À QUADRA DE PADEL. DOMINE O SEU JOGO.</h1>
+                <p>
+                    Equipamentos oficiais, raquetes de fibra de carbono, bolas de alta aderência, calçados de amortecimento e acessórios de proteção solar para todas as modalidades.
+                </p>
+                <div class="hero-esportes-btns">
+                    <a href="#vitrine-esportes" class="btn-sports-primario">
+                        EXPLORAR MODALIDADES <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="#guia-terreno" class="btn-sports-secundario">
+                        GUIA POR TERRENO
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-esportes-grid-cards">
+                <button type="button" class="card-modalidade-hero" data-esporte="padel">
+                    <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                    <strong>PADEL &amp; TÊNIS</strong>
+                    <span>Raquetes &amp; Vestuário UV</span>
+                </button>
+                <button type="button" class="card-modalidade-hero" data-esporte="basquete">
+                    <i class="fa-solid fa-basketball"></i>
+                    <strong>BASQUETE</strong>
+                    <span>Bolas Elite Grip &amp; Mochilas</span>
+                </button>
+                <button type="button" class="card-modalidade-hero" data-esporte="corrida">
+                    <i class="fa-solid fa-person-running"></i>
+                    <strong>CORRIDA &amp; OUTDOOR</strong>
+                    <span>Tênis Velocity &amp; Viseiras</span>
+                </button>
+                <button type="button" class="card-modalidade-hero" data-esporte="todos">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <strong>TODOS OS ESPORTES</strong>
+                    <span>Catálogo Completo</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BARRA DE MODALIDADES ================= -->
+    <div class="esportes-tabs-bar">
+        <div class="container esportes-tabs-lista">
+            <button type="button" class="esporte-chip active" data-esporte="todos">
+                <i class="fa-solid fa-trophy"></i> Todos os Esportes
+            </button>
+            <button type="button" class="esporte-chip" data-esporte="padel">
+                <i class="fa-solid fa-table-tennis-paddle-ball"></i> Padel &amp; Raquetes
+            </button>
+            <button type="button" class="esporte-chip" data-esporte="basquete">
+                <i class="fa-solid fa-basketball"></i> Basquete &amp; Quadra
+            </button>
+            <button type="button" class="esporte-chip" data-esporte="corrida">
+                <i class="fa-solid fa-person-running"></i> Corrida &amp; Caminhada
+            </button>
+            <button type="button" class="esporte-chip" data-esporte="outdoor">
+                <i class="fa-solid fa-sun"></i> Outdoor &amp; Proteção
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= VITRINE PRINCIPAL: SIDEBAR + GRADE ================= -->
+    <main class="container esportes-vitrine-wrapper" id="vitrine-esportes">
+        <div class="breadcrumb-esportes">
+            <a href="home.html">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Esportes em Geral</span>
+        </div>
+
+        <div class="esportes-layout">
+            <!-- SIDEBAR DE FILTROS -->
+            <aside class="sidebar-esportes">
+                <div class="sidebar-esportes-topo">
+                    <h2><i class="fa-solid fa-sliders"></i> FILTRAR ESPORTES</h2>
+                    <button type="button" id="btn-limpar-esportes">Limpar</button>
+                </div>
+
+                <div class="grupo-filtro-sports">
+                    <h3>MODALIDADE</h3>
+                    <label class="opcao-sports"><input type="radio" name="sports-mod" value="todos" checked> Todas as modalidades</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-mod" value="padel"> Padel &amp; Raquetes</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-mod" value="basquete"> Basquete</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-mod" value="corrida"> Corrida &amp; Pista</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-mod" value="outdoor"> Outdoor &amp; Clima</label>
+                </div>
+
+                <div class="grupo-filtro-sports">
+                    <h3>TIPO DE ITEM</h3>
+                    <label class="opcao-sports"><input type="radio" name="sports-tipo" value="todos" checked> Todos os tipos</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-tipo" value="equipamento"> Bolas &amp; Raquetes</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-tipo" value="calcado"> Calçados</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-tipo" value="vestuario"> Vestuário</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-tipo" value="acessorio"> Acessórios</label>
+                </div>
+
+                <div class="grupo-filtro-sports">
+                    <h3>FAIXA DE PREÇO</h3>
+                    <label class="opcao-sports"><input type="radio" name="sports-preco" value="todos" checked> Qualquer valor</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-preco" value="ate150"> Até R$ 150,00</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-preco" value="150a300"> De R$ 150 a R$ 300</label>
+                    <label class="opcao-sports"><input type="radio" name="sports-preco" value="acima300"> Acima de R$ 300</label>
+                </div>
+
+                <div class="grupo-filtro-sports">
+                    <h3>PREFERÊNCIAS</h3>
+                    <label class="opcao-sports">
+                        <input type="checkbox" id="check-fav-esportes"> Apenas meus favoritos
+                    </label>
+                </div>
+
+                <div class="card-dica-sports">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <strong>ENTREGA EXPRESSA</strong>
+                    <p>Receba seus equipamentos antes do próximo campeonato.</p>
+                </div>
+            </aside>
+
+            <!-- VITRINE DE PRODUTOS -->
+            <div class="esportes-conteudo">
+                <div class="esportes-topbar">
+                    <span id="contador-esportes">Exibindo <strong>9</strong> artigos esportivos</span>
+
+                    <div class="ordenar-esportes-box">
+                        <label for="ordenar-esportes">Ordenar por:</label>
+                        <select id="ordenar-esportes">
+                            <option value="destaque">Mais Procurados</option>
+                            <option value="menor-preco">Menor Preço</option>
+                            <option value="maior-preco">Maior Preço</option>
+                            <option value="az">Ordem Alfabética (A - Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- GRID RENDERIZADO VIA JS -->
+                <div class="grid-produtos-esportes" id="grid-produtos-esportes"></div>
+
+                <!-- ESTADO VAZIO -->
+                <div class="vazio-esportes" id="vazio-esportes" style="display: none;">
+                    <i class="fa-solid fa-basketball"></i>
+                    <h3>Nenhum equipamento encontrado</h3>
+                    <p>Tente ajustar os filtros ao lado ou pesquisar por outro esporte.</p>
+                    <button type="button" id="btn-reset-vazio-esportes">Mostrar Todos os Esportes</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= GUIA RÁPIDO POR TERRENO / AMBIENTE ================= -->
+    <section class="guia-terreno-section" id="guia-terreno">
+        <div class="container">
+            <div class="guia-header">
+                <span class="badge-guia">ESCOLHA CERTA</span>
+                <h2>EQUIPAMENTOS IDEAIS PARA CADA AMBIENTE</h2>
+            </div>
+
+            <div class="grid-guia-terreno">
+                <div class="card-terreno">
+                    <div class="icone-terreno"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div>
+                    <h3>Quadras Rápidas &amp; Padel</h3>
+                    <p>Raquetes em fibra de carbono com núcleo EVA Soft para absorção de impacto e precisão nos saques.</p>
+                    <a href="produto.html?id=raquete-pro-padel-x1">Ver Raquete Pro Padel X1 <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="card-terreno">
+                    <div class="icone-terreno"><i class="fa-solid fa-basketball"></i></div>
+                    <h3>Quadras Indoor &amp; Streetball</h3>
+                    <p>Bolas com canais profundos em microfibra que garantem aderência firme mesmo em partidas intensas.</p>
+                    <a href="produto.html?id=bola-basqueteball-elite">Ver Bola Elite Grip <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="card-terreno">
+                    <div class="icone-terreno"><i class="fa-solid fa-sun"></i></div>
+                    <h3>Corrida de Rua &amp; Sol Forte</h3>
+                    <p>Viseiras respiráveis com faixa atoalhada e tênis com amortecimento de alta resposta para longas distâncias.</p>
+                    <a href="produto.html?id=viseira-speed">Ver Viseira Speed <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODAL DO CHATBOT IA ================= -->
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-header">
+            <div class="chat-title">
+                <img src="./img/ia_icon.png" alt="IA Astra" class="chat-header-icon">
+                <span>Atendimento Virtual - New Astra</span>
+            </div>
+            <div class="chat-actions">
+                <button type="button" id="resetChatBtn" title="Reiniciar conversa"><i class="fa-solid fa-rotate-right"></i></button>
+                <button type="button" id="closeChat" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="message-row bot-row">
+                <img src="./img/ia_icon.png" class="chat-avatar" alt="IA">
+                <div class="message bot-message">Olá! Eu sou o New Astra.<br>Como posso te ajudar hoje?</div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Digite sua dúvida...">
+            <button type="button" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= RODAPÉ PADRÃO ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

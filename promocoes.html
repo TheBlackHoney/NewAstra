@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoções e Ofertas - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS EXTERNO -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/promocoes.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" id="busca-promocoes" name="q" placeholder="Buscar ofertas, descontos e cupons...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html" class="active">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="pagina-promocoes">
+
+        <!-- HERO BANNER DE OFERTAS + CUPOM -->
+        <section class="hero-promocoes">
+            <div class="hero-promo-container">
+                <div class="hero-promo-texto">
+                    <span class="selo-promo-hero"><i class="fa-solid fa-fire-flame-curved"></i> MEGA OFF NEW ASTRA</span>
+                    <h1>DESCONTOS DE ATÉ <span>45% OFF</span> PARA TURBINAR SEU TREINO</h1>
+                    <p>Aproveite preços especiais em equipamentos, calçados e vestuário esportivo por tempo limitado + cupom extra acumulativo no carrinho.</p>
+
+                    <div class="box-cupom-hero">
+                        <div class="cupom-info">
+                            <span class="cupom-label">CUPOM EXTRA +10% OFF:</span>
+                            <strong id="codigo-cupom-promo">ASTRA10</strong>
+                        </div>
+                        <button type="button" id="btn-copiar-cupom-promo" class="btn-copiar-cupom">
+                            <i class="fa-regular fa-copy"></i> COPIAR CUPOM
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-promo-timer-card">
+                    <span class="timer-titulo"><i class="fa-regular fa-clock"></i> OFERTAS RELÂMPAGO TERMINAM EM:</span>
+                    <div class="timer-blocos" id="promo-countdown">
+                        <div class="timer-bloco">
+                            <strong id="promo-horas">11</strong>
+                            <span>HORAS</span>
+                        </div>
+                        <span class="timer-sep">:</span>
+                        <div class="timer-bloco">
+                            <strong id="promo-minutos">42</strong>
+                            <span>MIN</span>
+                        </div>
+                        <span class="timer-sep">:</span>
+                        <div class="timer-bloco">
+                            <strong id="promo-segundos">59</strong>
+                            <span>SEG</span>
+                        </div>
+                    </div>
+                    <p class="timer-aviso"><i class="fa-solid fa-bolt"></i> + 5% de desconto adicional pagando no PIX!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE ATALHOS POR DESCONTO / CATEGORIA -->
+        <div class="barra-atalhos-promo">
+            <div class="atalhos-promo-container">
+                <button type="button" class="promo-chip active" data-filtro="todos">
+                    <i class="fa-solid fa-tags"></i> Todas as Ofertas
+                </button>
+                <button type="button" class="promo-chip" data-filtro="acima35">
+                    <i class="fa-solid fa-percent"></i> 35% OFF ou mais
+                </button>
+                <button type="button" class="promo-chip" data-filtro="ate120">
+                    <i class="fa-solid fa-coins"></i> Até R$ 120
+                </button>
+                <button type="button" class="promo-chip" data-filtro="vestuario">
+                    <i class="fa-solid fa-shirt"></i> Vestuário &amp; Calçados
+                </button>
+                <button type="button" class="promo-chip" data-filtro="equipamentos">
+                    <i class="fa-solid fa-dumbbell"></i> Equipamentos &amp; Acessórios
+                </button>
+            </div>
+        </div>
+
+        <!-- VITRINE DE PRODUTOS EM PROMOÇÃO -->
+        <div class="vitrine-promo-section" id="vitrine-promocoes">
+            <div class="vitrine-promo-layout">
+
+                <!-- SIDEBAR DE FILTROS -->
+                <aside class="sidebar-filtros-promo">
+                    <div class="filtro-cabecalho">
+                        <h2><i class="fa-solid fa-sliders"></i> FILTRAR OFERTAS</h2>
+                        <button type="button" id="btn-limpar-promocoes" class="btn-limpar-filtro">Limpar</button>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>CATEGORIA</h3>
+                        <label><input type="radio" name="promo-cat" value="todos" checked> Todas</label>
+                        <label><input type="radio" name="promo-cat" value="vestuario"> Vestuário &amp; Calçados</label>
+                        <label><input type="radio" name="promo-cat" value="equipamentos"> Equipamentos &amp; Acessórios</label>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>DESCONTO MÍNIMO</h3>
+                        <label><input type="radio" name="promo-desc" value="0" checked> Qualquer desconto</label>
+                        <label><input type="radio" name="promo-desc" value="25"> A partir de 25% OFF</label>
+                        <label><input type="radio" name="promo-desc" value="35"> A partir de 35% OFF</label>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>FAIXA DE PREÇO</h3>
+                        <label><input type="radio" name="promo-preco" value="todos" checked> Todos os preços</label>
+                        <label><input type="radio" name="promo-preco" value="ate120"> Até R$ 120,00</label>
+                        <label><input type="radio" name="promo-preco" value="120a250"> R$ 120,00 a R$ 250,00</label>
+                        <label><input type="radio" name="promo-preco" value="acima250"> Acima de R$ 250,00</label>
+                    </div>
+                </aside>
+
+                <!-- GRID DE PRODUTOS -->
+                <div class="vitrine-promo-conteudo">
+                    <div class="vitrine-promo-topo">
+                        <span id="contador-promocoes">Exibindo <strong>8</strong> ofertas ativas</span>
+
+                        <div class="ordenar-box">
+                            <label for="ordenar-promocoes">Ordenar por:</label>
+                            <select id="ordenar-promocoes">
+                                <option value="maior-desconto">Maior % de Desconto</option>
+                                <option value="menor-preco">Menor Preço</option>
+                                <option value="maior-preco">Maior Preço</option>
+                                <option value="az">Ordem Alfabética (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-produtos-promo" id="grid-produtos-promocoes">
+                        <!-- Renderizado dinamicamente pelo script.js -->
+                    </div>
+
+                    <div id="vazio-promocoes" class="estado-vazio-promo" style="display: none;">
+                        <i class="fa-solid fa-tag"></i>
+                        <h3>Nenhuma oferta encontrada com esses filtros</h3>
+                        <p>Tente remover algum filtro ou buscar por outro termo.</p>
+                        <button type="button" id="btn-reset-vazio-promocoes" class="btn-reset-promo">VER TODAS AS PROMOÇÕES</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= MICRO CALENDÁRIO DE PRÓXIMAS PROMOÇÕES ================= -->
+        <section class="micro-calendario-section">
+            <div class="micro-calendario-container">
+                <div class="calendario-header">
+                    <div>
+                        <span class="calendario-tag"><i class="fa-regular fa-calendar-check"></i> PROGRAME SUAS COMPRAS</span>
+                        <h2>CALENDÁRIO DE PRÓXIMAS PROMOÇÕES</h2>
+                        <p>Fique por dentro das datas oficiais de grandes descontos da New Astra e ative o lembrete para não perder nenhuma oferta.</p>
+                    </div>
+                    <div class="calendario-mes-atual">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>TEMPORADA NOV / DEZ 2026</span>
+                    </div>
+                </div>
+
+                <div class="grid-micro-calendario">
+
+                    <!-- DATA 1: BLACK FRIDAY -->
+                    <article class="card-data-promo destaque-bf">
+                        <div class="data-folhinha">
+                            <span class="mes">NOV</span>
+                            <strong class="dia">27</strong>
+                            <span class="semana">SEXTA</span>
+                        </div>
+                        <div class="data-detalhes">
+                            <div class="data-topo-status">
+                                <span class="badge-evento bf">EVENTO PRINCIPAL</span>
+                                <span class="desconto-previsto">ATÉ 60% OFF</span>
+                            </div>
+                            <h3>BLACK FRIDAY NEW ASTRA</h3>
+                            <p>O maior dia de descontos do ano em tênis de corrida, raquetes de padel, roupas fitness e acessórios com frete reduzido.</p>
+                            <button type="button" class="btn-lembrete-evento" data-evento="Black Friday New Astra (27/11)">
+                                <i class="fa-regular fa-bell"></i> Ativar lembrete
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- DATA 2: CYBER MONDAY -->
+                    <article class="card-data-promo">
+                        <div class="data-folhinha">
+                            <span class="mes">NOV</span>
+                            <strong class="dia">30</strong>
+                            <span class="semana">SEGUNDA</span>
+                        </div>
+                        <div class="data-detalhes">
+                            <div class="data-topo-status">
+                                <span class="badge-evento cyber">TECH &amp; ACESSÓRIOS</span>
+                                <span class="desconto-previsto">ATÉ 50% OFF</span>
+                            </div>
+                            <h3>CYBER MONDAY ESPORTIVA</h3>
+                            <p>Foco total em fones wireless IPX5, garrafas térmicas, mochilas urbanas e última chance nos lotes remanescentes da Black.</p>
+                            <button type="button" class="btn-lembrete-evento" data-evento="Cyber Monday Esportiva (30/11)">
+                                <i class="fa-regular fa-bell"></i> Ativar lembrete
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- DATA 3: ESPECIAL DE NATAL -->
+                    <article class="card-data-promo destaque-natal">
+                        <div class="data-folhinha natal">
+                            <span class="mes">DEZ</span>
+                            <strong class="dia">15</strong>
+                            <span class="semana">TERÇA</span>
+                        </div>
+                        <div class="data-detalhes">
+                            <div class="data-topo-status">
+                                <span class="badge-evento natal">ESPECIAL FESTAS</span>
+                                <span class="desconto-previsto">KITS + 40% OFF</span>
+                            </div>
+                            <h3>NATAL DO ATLETA NEW ASTRA</h3>
+                            <p>Kits de presente prontos, entrega garantida antes da ceia e embalagem especial para presentear quem ama esporte.</p>
+                            <button type="button" class="btn-lembrete-evento" data-evento="Natal do Atleta New Astra (15/12)">
+                                <i class="fa-regular fa-bell"></i> Ativar lembrete
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- DATA 4: SALDÃO ANO NOVO -->
+                    <article class="card-data-promo">
+                        <div class="data-folhinha">
+                            <span class="mes">DEZ</span>
+                            <strong class="dia">28</strong>
+                            <span class="semana">SEGUNDA</span>
+                        </div>
+                        <div class="data-detalhes">
+                            <div class="data-topo-status">
+                                <span class="badge-evento">METAS 2027</span>
+                                <span class="desconto-previsto">ATÉ 45% OFF</span>
+                            </div>
+                            <h3>SALDÃO PROJETO VERÃO &amp; ANO NOVO</h3>
+                            <p>Queima de estoque de fim de ano para você começar janeiro equipado para a academia, corrida de rua ou praia.</p>
+                            <button type="button" class="btn-lembrete-evento" data-evento="Saldão Projeto Verão (28/12)">
+                                <i class="fa-regular fa-bell"></i> Ativar lembrete
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

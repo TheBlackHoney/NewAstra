@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Concluído - New Astra</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/pagamento.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO GLOBAL ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <div class="checkout-steps">
+                <span class="step done"><i class="fa-solid fa-check"></i> Carrinho</span>
+                <span class="step-line done"></span>
+                <span class="step done"><i class="fa-solid fa-check"></i> Pagamento</span>
+                <span class="step-line done"></span>
+                <span class="step active"><i class="fa-solid fa-box-open"></i> Concluído</span>
+            </div>
+
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container concluido-page">
+        <div class="card-concluido">
+            <div class="icone-sucesso-animado">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <span class="badge-pedido" id="concluido-numero-pedido">PEDIDO #NA-202600</span>
+            <h1>PAGAMENTO CONCLUÍDO COM SUCESSO!</h1>
+            <p class="subtitulo-concluido">
+                Obrigado por comprar na <strong>New Astra</strong>! Recebemos a confirmação do seu pedido e já estamos preparando tudo para o envio.
+            </p>
+
+            <div class="detalhes-pedido-grid">
+                <div class="detalhe-box">
+                    <span><i class="fa-solid fa-wallet"></i> FORMA DE PAGAMENTO</span>
+                    <strong id="concluido-metodo">Pix</strong>
+                </div>
+                <div class="detalhe-box">
+                    <span><i class="fa-solid fa-sack-dollar"></i> VALOR TOTAL PAGO</span>
+                    <strong id="concluido-valor">R$ 0,00</strong>
+                </div>
+                <div class="detalhe-box">
+                    <span><i class="fa-solid fa-truck-fast"></i> STATUS</span>
+                    <strong class="status-aprovado" id="concluido-status">Pagamento Aprovado</strong>
+                </div>
+            </div>
+
+            <div class="box-entrega-concluida">
+                <h2><i class="fa-solid fa-location-dot"></i> ENDEREÇO DE ENTREGA</h2>
+                <p id="concluido-endereco">--</p>
+            </div>
+
+            <div class="box-itens-concluidos">
+                <h3><i class="fa-solid fa-bag-shopping"></i> ITENS DO PEDIDO</h3>
+                <div id="concluido-lista-itens"></div>
+            </div>
+
+            <div class="acoes-concluido">
+                <a href="home.html" class="btn-continuar-comprando">
+                    <i class="fa-solid fa-store"></i> CONTINUAR COMPRANDO
+                </a>
+                <a href="perfil.html" class="btn-ver-perfil">
+                    <i class="fa-solid fa-user"></i> IR PARA MEU PERFIL
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ GLOBAL ================= -->
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

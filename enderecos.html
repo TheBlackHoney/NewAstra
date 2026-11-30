@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Endereços - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS GLOBAL E DA PÁGINA DE ENDEREÇOS -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/enderecos.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO GLOBAL ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="historico_pedido.html" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="favoritos.html" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container enderecos-page">
+
+        <!-- CABEÇALHO DA PÁGINA COM BOTÃO VOLTAR AO CARRINHO -->
+        <div class="topo-enderecos">
+            <div class="titulo-grupo">
+                <a href="carrinho.html" class="btn-voltar" title="Voltar para o Carrinho">
+                    <i class="fa-solid fa-circle-arrow-left"></i>
+                </a>
+                <div>
+                    <h1>MEUS ENDEREÇOS</h1>
+                    <p>Gerencie seus endereços de entrega, destinatários e telefones de contato.</p>
+                </div>
+            </div>
+
+            <a href="carrinho.html" class="btn-ir-carrinho">
+                <i class="fa-solid fa-cart-shopping"></i> VOLTAR AO CARRINHO
+            </a>
+        </div>
+
+        <!-- GRID PRINCIPAL: LISTA DE ENDEREÇOS + FORMULÁRIO -->
+        <div class="layout-enderecos">
+
+            <!-- ========== COLUNA ESQUERDA: ENDEREÇOS CADASTRADOS ========== -->
+            <section class="coluna-lista-enderecos">
+                <div class="secao-header">
+                    <h2><i class="fa-solid fa-map-location-dot"></i> ENDEREÇOS SALVOS</h2>
+                    <span class="badge-contador" id="total-enderecos">0 cadastrados</span>
+                </div>
+
+                <!-- Lista renderizada pelo JS -->
+                <div class="grid-cards-enderecos" id="lista-enderecos"></div>
+            </section>
+
+            <!-- ========== COLUNA DIREITA: FORMULÁRIO NOVO / EDITAR ENDEREÇO ========== -->
+            <aside class="coluna-form-endereco">
+                <div class="card-form-endereco">
+                    <div class="form-header">
+                        <h2 id="titulo-form-endereco">
+                            <i class="fa-solid fa-location-dot"></i> CADASTRAR NOVO ENDEREÇO
+                        </h2>
+                        <button type="button" id="btn-cancelar-edicao" class="btn-cancelar-edicao" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i> Cancelar edição
+                        </button>
+                    </div>
+
+                    <form id="form-endereco">
+                        <input type="hidden" id="edit-endereco-id" value="">
+
+                        <!-- Identificação / Tipo -->
+                        <div class="campo-grupo">
+                            <label for="end-apelido">IDENTIFICAÇÃO DO LOCAL *</label>
+                            <div class="chips-apelido">
+                                <button type="button" class="chip-tipo active" data-valor="Casa"><i class="fa-solid fa-house"></i> Casa</button>
+                                <button type="button" class="chip-tipo" data-valor="Trabalho"><i class="fa-solid fa-briefcase"></i> Trabalho</button>
+                                <button type="button" class="chip-tipo" data-valor="Academia"><i class="fa-solid fa-dumbbell"></i> Academia</button>
+                            </div>
+                            <input type="text" id="end-apelido" placeholder="Ex: Casa, Trabalho, Casa dos Pais..." value="Casa" required>
+                        </div>
+
+                        <!-- Destinatário e Contato -->
+                        <div class="linha-dupla">
+                            <div class="campo-grupo">
+                                <label for="end-destinatario">NOME DO DESTINATÁRIO *</label>
+                                <input type="text" id="end-destinatario" placeholder="Quem vai receber o pedido?" required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="end-telefone">TELEFONE / WHATSAPP *</label>
+                                <input type="tel" id="end-telefone" placeholder="(15) 99999-9999" maxlength="15" required>
+                            </div>
+                        </div>
+
+                        <!-- CEP -->
+                        <div class="linha-cep">
+                            <div class="campo-grupo">
+                                <label for="end-cep">CEP *</label>
+                                <div class="input-cep-wrapper">
+                                    <input type="text" id="end-cep" placeholder="00000-000" maxlength="9" required>
+                                    <button type="button" id="btn-buscar-cep" title="Buscar CEP">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener noreferrer" class="link-nao-sei-cep">
+                                Não sei meu CEP
+                            </a>
+                        </div>
+
+                        <!-- Rua e Número -->
+                        <div class="linha-rua-num">
+                            <div class="campo-grupo flex-3">
+                                <label for="end-rua">RUA / AVENIDA *</label>
+                                <input type="text" id="end-rua" placeholder="Nome da rua ou avenida" required>
+                            </div>
+
+                            <div class="campo-grupo flex-1">
+                                <label for="end-numero">NÚMERO *</label>
+                                <input type="text" id="end-numero" placeholder="Ex: 412" required>
+                            </div>
+                        </div>
+
+                        <!-- Complemento e Bairro -->
+                        <div class="linha-dupla">
+                            <div class="campo-grupo">
+                                <label for="end-complemento">COMPLEMENTO</label>
+                                <input type="text" id="end-complemento" placeholder="Apto, Bloco, Fundos...">
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="end-bairro">BAIRRO *</label>
+                                <input type="text" id="end-bairro" placeholder="Seu bairro" required>
+                            </div>
+                        </div>
+
+                        <!-- Cidade e Estado -->
+                        <div class="linha-cidade-uf">
+                            <div class="campo-grupo flex-3">
+                                <label for="end-cidade">CIDADE *</label>
+                                <input type="text" id="end-cidade" placeholder="Ex: Boituva" required>
+                            </div>
+
+                            <div class="campo-grupo flex-1">
+                                <label for="end-estado">ESTADO (UF) *</label>
+                                <select id="end-estado" required>
+                                    <option value="">UF</option>
+                                    <option value="AC">AC</option>
+                                    <option value="AL">AL</option>
+                                    <option value="AP">AP</option>
+                                    <option value="AM">AM</option>
+                                    <option value="BA">BA</option>
+                                    <option value="CE">CE</option>
+                                    <option value="DF">DF</option>
+                                    <option value="ES">ES</option>
+                                    <option value="GO">GO</option>
+                                    <option value="MA">MA</option>
+                                    <option value="MT">MT</option>
+                                    <option value="MS">MS</option>
+                                    <option value="MG">MG</option>
+                                    <option value="PA">PA</option>
+                                    <option value="PB">PB</option>
+                                    <option value="PR">PR</option>
+                                    <option value="PE">PE</option>
+                                    <option value="PI">PI</option>
+                                    <option value="RJ">RJ</option>
+                                    <option value="RN">RN</option>
+                                    <option value="RS">RS</option>
+                                    <option value="RO">RO</option>
+                                    <option value="RR">RR</option>
+                                    <option value="SC">SC</option>
+                                    <option value="SP" selected>SP</option>
+                                    <option value="SE">SE</option>
+                                    <option value="TO">TO</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Ponto de Referência -->
+                        <div class="campo-grupo">
+                            <label for="end-referencia">PONTO DE REFERÊNCIA (OPCIONAL)</label>
+                            <input type="text" id="end-referencia" placeholder="Ex: Próximo à praça, portão preto...">
+                        </div>
+
+                        <!-- Checkbox Endereço Principal -->
+                        <label class="checkbox-principal">
+                            <input type="checkbox" id="end-principal" checked>
+                            <span>Definir como endereço principal para o carrinho</span>
+                        </label>
+
+                        <button type="submit" id="btn-salvar-endereco" class="btn-salvar-endereco">
+                            <i class="fa-solid fa-check"></i> SALVAR ENDEREÇO
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ GLOBAL ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT UNIFICADO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

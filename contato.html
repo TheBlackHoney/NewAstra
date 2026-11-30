@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Suporte &amp; Atendimento - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS EXTERNO -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/contatos.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo_newastra_pretaebranca.webp" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Pesquisar dúvida (ex: troca, prazo, frete, pix)...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <!-- Área do Usuário e Carrinho -->
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="historico_pedido.html" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="favoritos.html" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação Principal -->
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button type="button" class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html" class="active">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="pagina-contato">
+
+        <!-- HERO CINEMÁTICO DE SUPORTE -->
+        <section class="hero-suporte">
+            <div class="hero-suporte-grid-bg"></div>
+            <div class="hero-suporte-container">
+                <div class="badge-suporte-online">
+                    <span class="pulso-verde"></span> ATENDIMENTO ATIVO &bull; RESPOSTA MÉDIA EM 15 MIN
+                </div>
+                <h1>CENTRAL DE SUPORTE NEW ASTRA</h1>
+                <p>Precisa acompanhar um pedido, solicitar primeira troca grátis ou falar com nossa equipe especializada? Escolha um canal direto ou envie seu chamado abaixo.</p>
+
+                <!-- BARRA DE STATUS / MÉTRICAS -->
+                <div class="suporte-metricas">
+                    <div class="suporte-metrica-item">
+                        <strong>99,4%</strong>
+                        <span>Satisfação dos clientes</span>
+                    </div>
+                    <div class="suporte-metrica-div"></div>
+                    <div class="suporte-metrica-item">
+                        <strong>7 Dias</strong>
+                        <span>Primeira troca grátis</span>
+                    </div>
+                    <div class="suporte-metrica-div"></div>
+                    <div class="suporte-metrica-item">
+                        <strong>Seg–Sáb</strong>
+                        <span>08h às 20h online</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARDS DE CANAIS RÁPIDOS -->
+        <div class="canais-suporte-section">
+            <div class="canais-grid">
+                <a href="https://wa.me/551140028922" target="_blank" rel="noopener noreferrer" class="canal-card canal-whats">
+                    <div class="canal-icone"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="canal-texto">
+                        <span class="canal-tag">MAIS RÁPIDO</span>
+                        <h2>WhatsApp Oficial</h2>
+                        <p>(11) 4002-8922 &bull; Suporte imediato</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i>
+                </a>
+
+                <a href="mailto:contato@newastra.com" class="canal-card canal-email">
+                    <div class="canal-icone"><i class="fa-regular fa-envelope"></i></div>
+                    <div class="canal-texto">
+                        <span class="canal-tag">DOCUMENTOS &amp; NF</span>
+                        <h2>E-mail Corporativo</h2>
+                        <p>contato@newastra.com</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i>
+                </a>
+
+                <a href="tel:1140028922" class="canal-card canal-tel">
+                    <div class="canal-icone"><i class="fa-solid fa-headset"></i></div>
+                    <div class="canal-texto">
+                        <span class="canal-tag">CENTRAL DE VOZ</span>
+                        <h2>Televendas &amp; SAC</h2>
+                        <p>Seg a Sex: 08h às 18h</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- HUB PRINCIPAL: FORMULÁRIO DE CHAMADO + FAQ NATIVO HTML/CSS -->
+        <section class="hub-suporte-section">
+            <div class="hub-suporte-layout">
+
+                <!-- COLUNA ESQUERDA: ABERTURA DE CHAMADO -->
+                <div class="card-formulario-suporte">
+                    <div class="form-suporte-topo">
+                        <span class="tag-sec-suporte">TICKET DIGITAL</span>
+                        <h2>ABRIR CHAMADO DE ATENDIMENTO</h2>
+                        <p>Preencha os dados abaixo para gerar um protocolo de atendimento prioritário.</p>
+                    </div>
+
+                    <form class="form-suporte-grid" onsubmit="event.preventDefault(); document.getElementById('numero-protocolo').textContent = '#NA-' + Math.floor(100000 + Math.random() * 900000); document.getElementById('protocolo-sucesso').style.display = 'flex'; this.reset();">
+                        <div class="campo-grupo">
+                            <label for="nome-contato">Nome Completo *</label>
+                            <input type="text" id="nome-contato" placeholder="Digite seu nome" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="email-contato">E-mail de Cadastro *</label>
+                            <input type="email" id="email-contato" placeholder="seuemail@exemplo.com" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="pedido-contato">Número do Pedido (opcional)</label>
+                            <input type="text" id="pedido-contato" placeholder="Ex: #NA-202689">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="assunto-contato">Assunto *</label>
+                            <select id="assunto-contato" required>
+                                <option value="">Selecione o motivo...</option>
+                                <option value="Rastreio e Entrega">Rastreio e Entrega</option>
+                                <option value="Troca ou Devolução">Troca ou Devolução (7 dias)</option>
+                                <option value="Pagamento e Nota Fiscal">Pagamento e Nota Fiscal</option>
+                                <option value="Garantia de Produto">Garantia de Produto Original</option>
+                                <option value="Dúvida sobre Tamanho/Produto">Dúvida sobre Tamanho/Produto</option>
+                                <option value="Outros">Outros Assuntos</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo campo-full">
+                            <label for="mensagem-contato">Descreva sua solicitação *</label>
+                            <textarea id="mensagem-contato" rows="5" placeholder="Conte os detalhes para agilizar sua solução..." required></textarea>
+                        </div>
+
+                        <div class="campo-full">
+                            <button type="submit" class="btn-enviar-chamado">
+                                <i class="fa-solid fa-paper-plane"></i> ENVIAR SOLICITAÇÃO AGORA
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- CONFIRMAÇÃO DE PROTOCOLO GERADO -->
+                    <div id="protocolo-sucesso" class="box-protocolo-sucesso" style="display: none;">
+                        <div class="protocolo-icone"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <h3>SOLICITAÇÃO REGISTRADA COM SUCESSO!</h3>
+                            <p>Seu protocolo é <strong id="numero-protocolo">#NA-000000</strong>. Nossa equipe responderá no seu e-mail em instantes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUNA DIREITA: RASTREIO + FAQ NATIVO (<details>) -->
+                <div class="coluna-lateral-suporte">
+
+                    <!-- RASTREIO RÁPIDO DE PEDIDO -->
+                    <div class="card-rastreio-rapido">
+                        <div class="rastreio-header">
+                            <i class="fa-solid fa-box-open"></i>
+                            <div>
+                                <h2>RASTREIO EXPRESSO</h2>
+                                <p>Consulte o status da sua entrega</p>
+                            </div>
+                        </div>
+                        <form class="rastreio-form" onsubmit="event.preventDefault(); const res = document.getElementById('resultado-rastreio'); res.style.display = 'block'; res.innerHTML = '<strong>Objeto ' + this.querySelector('input').value.toUpperCase() + ':</strong> Em trânsito para unidade local &bull; Previsão: <strong>Amanhã até 18h</strong>.';">
+                            <input type="text" placeholder="Código (ex: NA123456BR)" required>
+                            <button type="submit">RASTREAR</button>
+                        </form>
+                        <div id="resultado-rastreio" class="resultado-rastreio" style="display: none;"></div>
+                    </div>
+
+                    <!-- PERGUNTAS FREQUENTES (100% HTML/CSS SEM JS) -->
+                    <div class="card-faq-suporte">
+                        <span class="tag-sec-suporte">AUTOSATENDIMENTO</span>
+                        <h2>PERGUNTAS FREQUENTES</h2>
+
+                        <div class="faq-lista">
+                            <details class="faq-item" open>
+                                <summary class="faq-pergunta">
+                                    <span>Como funciona a primeira troca grátis?</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </summary>
+                                <div class="faq-resposta">
+                                    <p>Você tem até <strong>7 dias corridos</strong> após o recebimento para solicitar a troca de tamanho ou cor sem custo de frete. O produto deve estar sem uso e com etiqueta original.</p>
+                                </div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary class="faq-pergunta">
+                                    <span>Qual o prazo de envio após a compra?</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </summary>
+                                <div class="faq-resposta">
+                                    <p>Pedidos aprovados no PIX ou Cartão de Crédito são separados e postados em até <strong>24 horas úteis</strong> com código de rastreio enviado por e-mail.</p>
+                                </div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary class="faq-pergunta">
+                                    <span>Todos os produtos são 100% originais?</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </summary>
+                                <div class="faq-resposta">
+                                    <p>Sim! A New Astra trabalha apenas com itens oficiais, lacrados, com <strong>Nota Fiscal eletrônica</strong> e garantia de fábrica contra defeitos de fabricação.</p>
+                                </div>
+                            </details>
+
+                            <details class="faq-item">
+                                <summary class="faq-pergunta">
+                                    <span>Quais formas de pagamento são aceitas?</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </summary>
+                                <div class="faq-resposta">
+                                    <p>Aceitamos <strong>PIX com aprovação instantânea</strong> e Cartões de Crédito em até <strong>10x sem juros</strong> nas principais bandeiras.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo_newastra_pretaebranca.webp" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <!-- Coluna 2: Institucional -->
+                <div class="footer-col">
+                    <h2>INSTITUCIONAL</h2>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Atendimento -->
+                <div class="footer-col">
+                    <h2>ATENDIMENTO</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Categorias -->
+                <div class="footer-col">
+                    <h2>CATEGORIAS</h2>
+                    <ul>
+                        <li><a href="lancamentos.html">Lançamentos</a></li>
+                        <li><a href="promocoes.html">Promoções</a></li>
+                        <li><a href="academia.html">Academia</a></li>
+                        <li><a href="esportes.html">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="marcas.html">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 5: Redes Sociais -->
+                <div class="footer-col">
+                    <h2>REDES SOCIAIS</h2>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT EXTERNO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

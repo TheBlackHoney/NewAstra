@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - New Astra</title>
+
+    <!-- ÍCONES VIA FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS GLOBAL E DA PÁGINA DE PERFIL -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/perfil.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / CABEÇALHO GLOBAL ================= -->
+    <header class="main-header">
+        <div class="top-header">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="./img/logo.png" alt="New Astra Logo">
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <form action="#" method="GET" onsubmit="return false;">
+                    <input type="text" name="q" placeholder="Faça sua pesquisa...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+
+            <div class="user-area">
+                <div class="user-info-group">
+                    <span class="user-name">Usuário</span>
+                    <div class="user-icons-row">
+                        <a href="#" title="Histórico"><i class="fa-regular fa-clock"></i></a>
+                        <a href="#" title="Favoritos"><i class="fa-regular fa-heart"></i></a>
+                        <a href="carrinho.html" title="Carrinho">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="perfil.html" class="profile-avatar" title="Meu Perfil">
+                    <img src="./img/perfil_foto.jpg" alt="Foto do Usuário">
+                </a>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="nav-wrapper">
+                <button class="menu-toggle" id="menuToggle" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul id="navMenu">
+                    <li><a href="home.html">HOME</a></li>
+                    <li><a href="lancamentos.html">LANÇAMENTOS</a></li>
+                    <li><a href="promocoes.html">PROMOÇÕES</a></li>
+                    <li><a href="academia.html">ACADEMIA</a></li>
+                    <li><a href="esportes.html">ESPORTES</a></li>
+                    <li><a href="contato.html">CONTATO/SUPORTE</a></li>
+                    <li><a href="marcas.html">MARCAS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container perfil-page">
+
+        <div class="topo-perfil">
+            <div class="titulo-grupo">
+                <a href="home.html" class="btn-voltar" title="Voltar para a loja">
+                    <i class="fa-solid fa-circle-arrow-left"></i>
+                </a>
+                <div>
+                    <h1>MINHA CONTA</h1>
+                    <p>Gerencie seus dados pessoais, foto de perfil e endereços de entrega.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-perfil">
+
+            <!-- ========== COLUNA ESQUERDA: FOTO E MENU RÁPIDO ========== -->
+            <aside class="coluna-perfil-lateral">
+                <div class="card-avatar-perfil">
+                    <div class="foto-wrapper">
+                        <img id="preview-foto-perfil" src="./img/perfil_foto.jpg" alt="Foto de Perfil">
+                        <label for="input-foto-perfil" class="btn-trocar-foto" title="Alterar foto de perfil">
+                            <i class="fa-solid fa-camera"></i>
+                        </label>
+                        <input type="file" id="input-foto-perfil" accept="image/*" hidden>
+                    </div>
+
+                    <h2 id="display-nome-perfil">Lucas Mendes</h2>
+                    <p id="display-email-perfil">lucas.mendes@newastra.com</p>
+
+                    <div class="acoes-foto">
+                        <label for="input-foto-perfil" class="btn-secundario-foto">
+                            <i class="fa-solid fa-upload"></i> Escolher Foto
+                        </label>
+                        <button type="button" id="btn-remover-foto" class="btn-resetar-foto" title="Restaurar foto padrão">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu de Navegação da Conta -->
+                <nav class="menu-conta">
+                    <a href="perfil.html" class="menu-conta-item active">
+                        <i class="fa-solid fa-user-pen"></i> Meus Dados Pessoais
+                    </a>
+                    <a href="enderecos.html" class="menu-conta-item">
+                        <i class="fa-solid fa-map-location-dot"></i> Meus Endereços
+                        <span class="badge-menu" id="badge-qtd-enderecos">0</span>
+                    </a>
+                    <a href="carrinho.html" class="menu-conta-item">
+                        <i class="fa-solid fa-cart-shopping"></i> Meu Carrinho
+                    </a>
+                    <button type="button" id="btn-sair-conta" class="menu-conta-item sair">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- ========== COLUNA DIREITA: DADOS PESSOAIS + ENDEREÇOS ========== -->
+            <section class="coluna-perfil-conteudo">
+
+                <!-- CARD 1: DADOS PESSOAIS -->
+                <div class="card-dados-perfil">
+                    <div class="card-perfil-header">
+                        <h2><i class="fa-solid fa-id-card"></i> INFORMAÇÕES PESSOAIS</h2>
+                    </div>
+
+                    <form id="form-perfil">
+                        <div class="linha-dupla">
+                            <div class="campo-grupo">
+                                <label for="perfil-nome-exibicao">NOME DE EXIBIÇÃO (NO TOPO DO SITE) *</label>
+                                <input type="text" id="perfil-nome-exibicao" placeholder="Como deseja ser chamado?" required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="perfil-nome-completo">NOME COMPLETO *</label>
+                                <input type="text" id="perfil-nome-completo" placeholder="Seu nome completo" required>
+                            </div>
+                        </div>
+
+                        <div class="linha-dupla">
+                            <div class="campo-grupo">
+                                <label for="perfil-email">E-MAIL *</label>
+                                <input type="email" id="perfil-email" placeholder="seuemail@exemplo.com" required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="perfil-telefone">TELEFONE / WHATSAPP *</label>
+                                <input type="tel" id="perfil-telefone" placeholder="(15) 99999-9999" maxlength="15" required>
+                            </div>
+                        </div>
+
+                        <div class="linha-dupla">
+                            <div class="campo-grupo">
+                                <label for="perfil-cpf">CPF</label>
+                                <input type="text" id="perfil-cpf" placeholder="000.000.000-00" maxlength="14">
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="perfil-nascimento">DATA DE NASCIMENTO</label>
+                                <input type="date" id="perfil-nascimento">
+                            </div>
+                        </div>
+
+                        <div class="form-perfil-footer">
+                            <button type="submit" class="btn-salvar-perfil">
+                                <i class="fa-solid fa-check"></i> SALVAR ALTERAÇÕES
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- CARD 2: RESUMO DOS MEUS ENDEREÇOS -->
+                <div class="card-dados-perfil">
+                    <div class="card-perfil-header">
+                        <h2><i class="fa-solid fa-location-dot"></i> ENDEREÇO PRINCIPAL DE ENTREGA</h2>
+                        <a href="enderecos.html" class="btn-gerenciar-enderecos">
+                            <i class="fa-solid fa-plus"></i> GERENCIAR / ADICIONAR ENDEREÇOS
+                        </a>
+                    </div>
+
+                    <div id="resumo-endereco-principal" class="box-endereco-resumo">
+                        <!-- Preenchido pelo JS com o endereço principal cadastrado -->
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ GLOBAL ================= -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-col about-col">
+                    <div class="footer-logo">
+                        <img src="./img/logo.png" alt="New Astra">
+                    </div>
+                    <p>A New Astra é apaixonada por esporte e movida pela performance. Aqui você encontra produtos de alta qualidade para elevar seu desempenho dentro e fora das quadras, academias e campos.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>INSTITUCIONAL</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>ATENDIMENTO</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (11) 4002-8922</li>
+                        <li><i class="fa-regular fa-envelope"></i> contato@newastra.com</li>
+                        <li><i class="fa-regular fa-clock"></i> Seg a Sex: 08h às 18h</li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Central de Ajuda</a></li>
+                        <li><a href="contato.html"><i class="fa-regular fa-comments"></i> Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li><a href="#">Lançamentos</a></li>
+                        <li><a href="#">Promoções</a></li>
+                        <li><a href="#">Academia</a></li>
+                        <li><a href="#">Esportes</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="#">Marcas</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>REDES SOCIAIS</h4>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a></li>
+                        <li><a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter-bar">
+            <div class="container newsletter-wrapper">
+                <div class="newsletter-text">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <strong>RECEBA NOVIDADES E OFERTAS EXCLUSIVAS!</strong>
+                        <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções.</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('E-mail cadastrado com sucesso!'); this.reset();">
+                    <input type="email" name="email" placeholder="Digite seu e-mail" required>
+                    <button type="submit">CADASTRAR</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-wrapper">
+                <p>&copy; 2026 New Astra - Todos os direitos reservados.</p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fa-solid fa-shield-halved"></i> Google Safe Browsing</span>
+                    <span class="badge"><i class="fa-solid fa-lock"></i> Let's Encrypt SSL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT UNIFICADO -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

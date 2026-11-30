@@ -1,0 +1,436 @@
+/* ================= PÁGINA HISTÓRICO DE PEDIDOS & NOTA FISCAL ================= */
+.pedidos-page-container {
+    max-width: 1120px;
+    margin: 36px auto 64px !important;
+    padding: 0 20px !important;
+}
+
+.pedidos-hero {
+    background: linear-gradient(135deg, #29235C 0%, #1b1740 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pedidos-hero h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pedidos-hero p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.btn-voltar-loja-ped {
+    background: #ffffff;
+    color: #29235C;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pedidos-box-principal {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.pedidos-barra-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 18px;
+}
+
+.pedidos-barra-filtros span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.pedidos-filtros {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filtro-pedido-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filtro-pedido-btn.ativo,
+.filtro-pedido-btn:hover {
+    background: #29235C;
+    border-color: #29235C;
+    color: #ffffff;
+}
+
+.lista-pedidos-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pedido-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: box-shadow 0.2s;
+}
+
+.pedido-card:hover {
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.pedido-card-topo {
+    background: #f8fafc;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pedido-meta-grupo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.pedido-meta-item span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.4px;
+}
+
+.pedido-meta-item strong {
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.pedido-status-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pedido-status-badge.entregue {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pedido-status-badge.transito {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.pedido-card-corpo {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pedido-itens-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 240px;
+}
+
+.pedido-item-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pedido-item-linha img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.pedido-item-linha strong {
+    display: block;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.pedido-item-linha span {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.pedido-acoes-nf {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.pedido-nf-numero {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.btn-ver-nf {
+    background: #29235C;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: opacity 0.2s;
+}
+
+.btn-ver-nf:hover {
+    opacity: 0.9;
+}
+
+/* Modal de Resumo da Nota Fiscal */
+.nf-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+}
+
+.nf-modal-overlay.aberto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.nf-modal-box {
+    background: #ffffff;
+    width: 640px;
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+}
+
+.nf-modal-topo {
+    background: #29235C;
+    color: #ffffff;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.nf-tag-oficial {
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    color: #93c5fd;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.nf-modal-topo h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.nf-btn-fechar {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.nf-modal-corpo {
+    padding: 20px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 12px;
+}
+
+.nf-bloco-info {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
+}
+
+@media (max-width: 540px) {
+    .nf-bloco-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+.nf-bloco-info div span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.nf-bloco-info div strong {
+    color: #0f172a;
+    font-size: 12px;
+}
+
+.nf-chave-box {
+    background: #eef2ff;
+    border: 1px dashed #6366f1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #1e1b4b;
+    word-break: break-all;
+}
+
+.nf-tabela-itens {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.nf-tabela-itens th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nf-tabela-itens td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+
+.nf-totais-resumo {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nf-totais-linha {
+    display: flex;
+    justify-content: space-between;
+    color: #475569;
+}
+
+.nf-totais-linha.total-geral {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 8px;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #29235C;
+}
+
+.nf-modal-rodape {
+    padding: 14px 22px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nf-btn-secundario {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nf-btn-imprimir {
+    background: #29235C;
+    border: none;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}

@@ -1,0 +1,189 @@
+/* ================= PÁGINA CONFIGURAÇÕES DO SITE ================= */
+.cfg-container {
+    max-width: 960px;
+    margin: 36px auto 64px !important;
+    padding: 0 20px !important;
+}
+
+.cfg-header {
+    background: linear-gradient(135deg, #29235C 0%, #1b1740 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.cfg-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.cfg-header p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.btn-voltar-loja {
+    background: #ffffff;
+    color: #29235C;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cfg-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.cfg-card h2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #29235C;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cfg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.cfg-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cfg-row strong {
+    display: block;
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 3px;
+}
+
+.cfg-row span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Switch Toggle */
+.switch-astra {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.switch-astra input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider-astra {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.slider-astra::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: 0.25s;
+}
+
+.switch-astra input:checked + .slider-astra {
+    background: #29235C;
+}
+
+.switch-astra input:checked + .slider-astra::before {
+    transform: translateX(20px);
+}
+
+.cfg-select {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+    min-width: 210px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cfg-actions-end {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-salvar-cfg {
+    background: #29235C;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: opacity 0.2s;
+}
+
+.btn-salvar-cfg:hover {
+    opacity: 0.92;
+}
+
+.cfg-danger {
+    border-color: #fecaca;
+    background: #fff5f5;
+}
+
+.cfg-danger h2 {
+    color: #dc2626;
+}
+
+.btn-danger-cfg {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}

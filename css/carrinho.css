@@ -1,0 +1,355 @@
+/* ================= PÁGINA DO CARRINHO ================= */
+.carrinho-page {
+    padding: 30px 15px 60px;
+}
+
+.titulo-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #29235C;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.btn-voltar {
+    color: #29235C;
+    font-size: 26px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.btn-voltar:hover {
+    opacity: 0.75;
+}
+
+/* GRID DE 3 COLUNAS */
+.layout-carrinho-3col {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* ================= COLUNA 1: PRODUTOS ================= */
+.coluna-produtos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.item-carrinho img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+}
+
+.item-info h3 {
+    color: #29235C;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+}
+
+.item-info p {
+    color: #6b7280;
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+.item-preco {
+    display: inline-block;
+    margin-top: 6px;
+    color: #0284c7;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ================= COLUNA 2: CADASTRO, ENVIO E PAGAMENTO ================= */
+.coluna-meio {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Card Meu Cadastro */
+.card-cadastro {
+    background: #f3f4f6;
+    border: 1px solid #9ca3af;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.cadastro-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cadastro-header i {
+    font-size: 34px;
+    color: #29235C;
+}
+
+.cadastro-header h2 {
+    color: #29235C;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.card-cadastro p {
+    color: #4b5563;
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+/* Etapas 1 e 2 */
+.bloco-etapa h2 {
+    color: #29235C;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+/* Box Endereço */
+.box-endereco {
+    border: 1px solid #6b7280;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.endereco-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.endereco-topo label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.btn-add-endereco {
+    background: none;
+    border: none;
+    color: #29235C;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.box-endereco select {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #374151;
+    background: #fff;
+}
+
+/* Opções de Frete */
+.card-opcao-frete {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #9ca3af;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.card-opcao-frete:has(input:checked) {
+    border: 2px solid #29235C;
+    background: #f8fafc;
+}
+
+.card-opcao-frete input[type="radio"] {
+    accent-color: #29235C;
+}
+
+.frete-texto {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #29235C;
+}
+
+/* Opções de Pagamento */
+.card-opcao-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f3f4f6;
+    border: 1px solid #9ca3af;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #29235C;
+}
+
+.card-opcao-pagamento:has(input:checked) {
+    border: 2px solid #29235C;
+    background: #eef2ff;
+}
+
+.card-opcao-pagamento input[type="radio"] {
+    accent-color: #29235C;
+}
+
+.card-opcao-pagamento i {
+    font-size: 18px;
+    width: 22px;
+    text-align: center;
+}
+
+/* ================= COLUNA 3: 3. FINALIZAR COMPRA ================= */
+.card-resumo {
+    background: #f3f4f6;
+    border: 1px solid #9ca3af;
+    padding: 22px;
+}
+
+.card-resumo h2 {
+    color: #29235C;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+.resumo-lista-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.resumo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.resumo-item img {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #d1d5db;
+    background: #fff;
+}
+
+.resumo-item p {
+    font-size: 11px;
+    font-weight: 700;
+    color: #29235C;
+    margin: 0 0 2px;
+}
+
+.resumo-item span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+/* Valores */
+.resumo-valores {
+    border-top: 1px solid #d1d5db;
+    padding-top: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #29235C;
+}
+
+.resumo-valores p {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+.linha-cupom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0;
+}
+
+.linha-cupom input {
+    width: 110px;
+    padding: 3px 6px;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+/* Valor Total */
+.resumo-total {
+    margin: 18px 0;
+    color: #29235C;
+}
+
+.resumo-total span {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.resumo-total strong {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+/* Botão Confirmar */
+.btn-confirmar {
+    width: 100%;
+    padding: 14px;
+    background: #29235C;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-confirmar:hover {
+    background: #1e1946;
+}
+
+.btn-confirmar:active {
+    transform: scale(0.98);
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 992px) {
+    .layout-carrinho-3col {
+        grid-template-columns: 1fr;
+    }
+}

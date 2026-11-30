@@ -1,0 +1,251 @@
+/* ================= PÁGINA CALENDÁRIO & LEMBRETES ================= */
+.cal-page-container {
+    max-width: 1180px;
+    margin: 36px auto 64px !important;
+    padding: 0 20px !important;
+}
+
+.cal-hero {
+    background: linear-gradient(135deg, #29235C 0%, #1b1740 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.cal-hero h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.cal-hero p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.cal-grid-principal {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .cal-grid-principal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cal-coluna-esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cal-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.cal-box h2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #29235C;
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-mes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.cal-mes-header strong {
+    font-size: 15px;
+    color: #0f172a;
+    text-transform: capitalize;
+}
+
+.cal-nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #29235C;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cal-nav-btn:hover {
+    background: #f1f5f9;
+}
+
+.cal-dias-semana,
+.cal-dias-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.cal-dias-semana span {
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+    padding-bottom: 6px;
+}
+
+.cal-dia {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid #f1f5f9;
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.cal-dia.vazio {
+    background: transparent;
+    border: none;
+}
+
+.cal-dia.hoje {
+    border: 2px solid #29235C;
+    font-weight: 800;
+}
+
+.cal-dia.tem-evento {
+    background: #eef2ff;
+    color: #29235C;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cal-dia.tem-evento::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ef4444;
+    margin-top: 2px;
+}
+
+.form-novo-lembrete {
+    display: grid;
+    grid-template-columns: 1fr 145px auto;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 560px) {
+    .form-novo-lembrete {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-novo-lembrete input {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.btn-astra-primario {
+    background: #29235C;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-astra-primario:hover {
+    opacity: 0.92;
+}
+
+.lista-cal-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-cal-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.item-cal-card strong {
+    display: block;
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 3px;
+}
+
+.item-cal-card span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.btn-acao-lembrete {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #29235C;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-acao-lembrete.ativo {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+.btn-excluir-lemb {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
